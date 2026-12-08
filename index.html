@@ -108,7 +108,7 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}
       <a href="https://www.instagram.com/ovba.atibaia" target="_blank" rel="noopener">Instagram @ovba.atibaia</a><br>
       <a href="https://www.youtube.com/@ovba.atibaia" target="_blank" rel="noopener">YouTube @ovba.atibaia</a><br>
       <a href="https://www.facebook.com/ovba.atibaia" target="_blank" rel="noopener">Facebook @ovba.atibaia</a></p>
-      <p class="versao">Vers&atilde;o 2.3 &middot; publicada em 08/12/2026</p>
+      <p class="versao">Vers&atilde;o 2.4 &middot; publicada em 08/12/2026</p>
     </div>
   </div>
 </div>
@@ -481,6 +481,8 @@ body.listening .selo{display:none}
 .lista-cifras li{margin:10px 0}
 .lista-cifras .acts{display:flex;gap:14px;flex-wrap:wrap;margin-top:2px}
 .cifra-btn{font:700 20px "Caveat",cursive;color:var(--red);background:none;border:0;border-bottom:2px solid var(--red);cursor:pointer;padding:0;min-height:30px}
+.cifra-dl{font:700 20px "Caveat",cursive;color:var(--red);border-bottom:2px solid var(--red);text-decoration:none;padding:0;min-height:30px}
+.cifra-dl[hidden]{display:none}
 .cifra-em-breve{font:700 19px "Caveat",cursive;color:var(--mute)}
 </style>
 <footer class="bis" id="contato" data-act="Bis!">
@@ -523,7 +525,7 @@ body.listening .selo{display:none}
   <div class="dlg cifra-dlg">
     <h3 id="cifraTitle">Cifra</h3>
     <div class="cifra-wrap" id="cifraPages"></div>
-    <div class="row"><button type="button" id="cifraClose">fechar</button></div>
+    <div class="row"><a id="cifraDl" class="cifra-dl" href="#" download target="_blank" rel="noopener" hidden>Baixar PDF ↓</a><button type="button" id="cifraClose">fechar</button></div>
   </div>
 </dialog>
 <dialog id="musicosModal" aria-labelledby="musicosTitle">
@@ -693,7 +695,7 @@ $('#lado').addEventListener('click',e=>{const b=e.target.closest('.play');if(!b)
    que lê o RSS público do YouTube e grava data/videos.json. Sem chave de API. */
 const VIDEOS_FALLBACK=[{id:'2qXk-Lxwx4s',t:'A Barata Diz que Tem | Violerim | Projeto Culturando OVBA',d:'2026-07-01'},{id:'GOCaVJFZgdM',t:'Peixe Vivo | Violerim | Projeto Culturando OVBA',d:'2026-07-01'},{id:'cWKjmMRLLlE',t:'Andorinha Preta | Violerim | Projeto Culturando OVBA',d:'2026-06-30'},{id:'33-WmsDl0rs',t:'Estória da Coca (Abóbora) | Violerim | Projeto Culturando OVBA',d:'2026-06-30'}];
 const renderVideos=VIDEOS=>{window.__latest=VIDEOS;$('#quadros').innerHTML=VIDEOS.map(v=>{const u='https://www.youtube.com/watch?v='+encodeURIComponent(v.id);const bg=` style="background-image:url(https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/hqdefault.jpg)"`;return `<a class="quadro yt-link" href="${u}" data-yt="${esc(v.id)}" data-yt-title="${esc(v.t)}"${bg}><span>${esc(v.t)}</span></a>`}).join('')};
-const DATA_V='20261208m';
+const DATA_V='20261208n';
 fetch(`data/videos.json?v=${DATA_V}`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>renderVideos((j.videos||[]).slice(0,4))).catch(()=>renderVideos(VIDEOS_FALLBACK));
 /* ===== Cifras em PDF + área dos músicos ===== */
 let CIFRAS={publicas:[],restritas:[]};
@@ -701,12 +703,12 @@ const cifraDlg=$('#cifraModal'),cifraPages=$('#cifraPages');
 const cifraByTitle=new Map();
 const isChordLine=l=>!/[a-zà-ú]{2,}/.test(l)&&/[A-G]/.test(l);
 const renderTexto=t=>esc(t).split('\n').map(l=>isChordLine(l)?`<b>${l||' '}</b>`:l).join('\n');
-const openCifra=title=>{const c=cifraByTitle.get(title);if(!c)return;$('#cifraTitle').textContent='Cifra · '+title;if(c.texto){cifraPages.innerHTML=`<pre class="cifra-texto">${renderTexto(c.texto)}</pre>`}else if(c.paginas&&c.paginas.length){cifraPages.innerHTML=c.paginas.map((pg,i)=>`<img src="${esc(pg)}" alt="Página ${i+1} da cifra de ${esc(title)}"${i?' loading="lazy"':''}>`).join('')}else return;cifraPages.scrollTop=0;try{cifraDlg.showModal()}catch(e){cifraDlg.setAttribute('open','')}};
+const openCifra=title=>{const c=cifraByTitle.get(title);if(!c)return;$('#cifraTitle').textContent='Cifra · '+title;if(c.texto){cifraPages.innerHTML=`<pre class="cifra-texto">${renderTexto(c.texto)}</pre>`}else if(c.paginas&&c.paginas.length){cifraPages.innerHTML=c.paginas.map((pg,i)=>`<img src="${esc(pg)}" alt="Página ${i+1} da cifra de ${esc(title)}"${i?' loading="lazy"':''}>`).join('')}else return;const restrita=CIFRAS.restritas.some(r=>r.titulo===title),dl=$('#cifraDl');if(restrita&&c.pdf){dl.href=c.pdf;dl.hidden=false}else{dl.hidden=true}cifraPages.scrollTop=0;try{cifraDlg.showModal()}catch(e){cifraDlg.setAttribute('open','')}};
 const closeCifra=()=>{cifraPages.innerHTML='';if(cifraDlg.open)cifraDlg.close()};
 $('#cifraClose').addEventListener('click',closeCifra);
 cifraDlg.addEventListener('click',e=>{if(e.target===cifraDlg)closeCifra()});
 const addCifraButtons=()=>{const map=new Map(CIFRAS.publicas.map(c=>[c.titulo,c]));$$('#lado li').forEach(li=>{if(li.querySelector('.cifra-btn,.cifra-em-breve'))return;const t=(li.firstChild&&li.firstChild.textContent||'').trim();const acts=li.querySelector('.acts');if(!acts)return;const c=map.get(t);if(c&&c.paginas&&c.paginas.length){const b=document.createElement('button');b.type='button';b.className='cifra-btn';b.textContent='♪ ver cifra';b.dataset.title=t;acts.appendChild(b)}else{const s=document.createElement('span');s.className='cifra-em-breve';s.textContent='cifra em breve';acts.appendChild(s)}})};
-const renderRestritas=()=>{$('#listaRestrita').innerHTML=CIFRAS.restritas.map(c=>`<li>${esc(c.titulo)}${c.autor?`<span> — ${esc(c.autor)}</span>`:''}<span class="acts"><button type="button" class="cifra-btn" data-title="${esc(c.titulo)}">♪ ver cifra</button></span></li>`).join('')};
+const renderRestritas=()=>{$('#listaRestrita').innerHTML=CIFRAS.restritas.map(c=>`<li>${esc(c.titulo)}${c.autor?`<span> — ${esc(c.autor)}</span>`:''}<span class="acts"><button type="button" class="cifra-btn" data-title="${esc(c.titulo)}">♪ ver cifra</button>${c.pdf?`<a class="cifra-dl" href="${esc(c.pdf)}" download target="_blank" rel="noopener">Baixar PDF ↓</a>`:''}</span></li>`).join('')};
 const setLogado=on=>{$('#loginForm').hidden=on;$('#areaLogada').hidden=!on;if(on)renderRestritas()};
 $('#loginForm').addEventListener('submit',e=>{e.preventDefault();const u=$('#loginUser').value.trim(),p=$('#loginPass').value;if(u==='Admin'&&p==='Senha@'+new Date().getFullYear()){sessionStorage.setItem('ovba-musicos','1');$('#loginErro').hidden=true;$('#loginPass').value='';setLogado(true)}else{$('#loginErro').hidden=false}});
 $('#logoutBtn').addEventListener('click',()=>{sessionStorage.removeItem('ovba-musicos');setLogado(false)});
