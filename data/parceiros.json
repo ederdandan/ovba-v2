@@ -1,1 +1,64 @@
-{"apoio":"Projeto Culturando OVBA, contemplado no Edital ProAC/PNCV nº 048/2024, realizado com recursos da Política Nacional Aldir Blanc de Fomento à Cultura (PNAB), em sintonia com a Política Nacional de Cultura Viva (PNCV), por meio do Ministério da Cultura, e operacionalizado pela Secretaria da Cultura, Economia e Indústria Criativas do Governo do Estado de São Paulo.","parceiros":[{"instagram":"jjm_engenharia","nome":"JJM Engenharia"},{"instagram":"sol.nardini","nome":"Sol Nardini"},{"instagram":"jornalestanciadeatibaia","nome":"Jornal Estância de Atibaia"},{"instagram":"jenniferdiniz_fotografia","nome":"Jennifer Diniz Fotografia"},{"instagram":"consteccontabil","nome":"Constec Contábil"},{"instagram":"machadodacostaadv","nome":"Machado da Costa Adv"},{"instagram":"inglescomsilvia","nome":"Inglês com Silvia"},{"instagram":"atibolos","nome":"Atibolos"},{"instagram":"carnes_jm","nome":"Carnes JM"},{"instagram":"hospitalveterinarioatibaia","nome":"Hospital Veterinário Atibaia"},{"instagram":"deliciasdaangela2007","nome":"Delícias da Ângela"},{"instagram":"espaconardini","nome":"Espaço Nardini"}],"source":"Site original ovba.com.br/parceiros, conferido em 08/12/2026 — logos não usados: ficam no Google Sites e dão 403 fora do site original"}
+{
+  "apoio": "Projeto Culturando OVBA, contemplado no Edital ProAC/PNCV nº 048/2024, realizado com recursos da Política Nacional Aldir Blanc de Fomento à Cultura (PNAB), em sintonia com a Política Nacional de Cultura Viva (PNCV), por meio do Ministério da Cultura, e operacionalizado pela Secretaria da Cultura, Economia e Indústria Criativas do Governo do Estado de São Paulo.",
+  "parceiros": [
+    {
+      "instagram": "jjm_engenharia",
+      "nome": "JJM Engenharia",
+      "img": "assets/parceiros/jjm-engenharia.jpg"
+    },
+    {
+      "instagram": "sol.nardini",
+      "nome": "Sol Nardini",
+      "img": "assets/parceiros/sol-nardini.jpg"
+    },
+    {
+      "instagram": "jornalestanciadeatibaia",
+      "nome": "Jornal Estância de Atibaia",
+      "img": "assets/parceiros/jornal-estancia-de-atibaia.jpg"
+    },
+    {
+      "instagram": "jenniferdiniz_fotografia",
+      "nome": "Jennifer Diniz Fotografia",
+      "img": "assets/parceiros/jennifer-diniz-fotografia.jpg"
+    },
+    {
+      "instagram": "consteccontabil",
+      "nome": "Constec Contábil",
+      "img": "assets/parceiros/constec-contabil.jpg"
+    },
+    {
+      "instagram": "machadodacostaadv",
+      "nome": "Machado da Costa Adv",
+      "img": "assets/parceiros/machado-da-costa-adv.jpg"
+    },
+    {
+      "instagram": "inglescomsilvia",
+      "nome": "Inglês com Silvia",
+      "img": "assets/parceiros/ingles-com-silvia.jpg"
+    },
+    {
+      "instagram": "atibolos",
+      "nome": "Atibolos",
+      "img": "assets/parceiros/atibolos.jpg"
+    },
+    {
+      "instagram": "carnes_jm",
+      "nome": "Carnes JM"
+    },
+    {
+      "instagram": "hospitalveterinarioatibaia",
+      "nome": "Hospital Veterinário Atibaia",
+      "img": "assets/parceiros/hospital-veterinario-atibaia.jpg"
+    },
+    {
+      "instagram": "deliciasdaangela2007",
+      "nome": "Delícias da Ângela"
+    },
+    {
+      "instagram": "espaconardini",
+      "nome": "Espaço Nardini",
+      "img": "assets/parceiros/espaco-nardini.jpg"
+    }
+  ],
+  "source": "Site original ovba.com.br/parceiros, conferido em 08/12/2026 — logos não usados: ficam no Google Sites e dão 403 fora do site original"
+}

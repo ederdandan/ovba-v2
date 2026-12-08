@@ -1,1 +1,24 @@
-{"itens":[{"ano":2025,"evento":"Festa das Flores e Morango","local":"Atibaia/SP"},{"ano":2025,"evento":"Escola Eva Vallejo — Comemoração 20 anos","local":"Atibaia/SP"},{"ano":2024,"evento":"Conexão Solidária","local":"Caçapava/SP"}],"source":"Site original ovba.com.br/clipping, conferido em 08/12/2026"}
+{
+  "itens": [
+    {
+      "ano": 2025,
+      "evento": "Festa das Flores e Morango",
+      "local": "Atibaia/SP",
+      "img": "assets/clipping/festa-flores-morango-2025.jpg",
+      "instagram": "https://www.instagram.com/p/DOgJKzdjhFQ/"
+    },
+    {
+      "ano": 2025,
+      "evento": "Escola Eva Vallejo — Comemoração 20 anos",
+      "local": "Atibaia/SP",
+      "img": "assets/clipping/eva-vallejo-20-anos.jpg",
+      "instagram": "https://www.instagram.com/reel/DMIY7Ris_y0/"
+    },
+    {
+      "ano": 2024,
+      "evento": "Conexão Solidária",
+      "local": "Caçapava/SP"
+    }
+  ],
+  "source": "Site original ovba.com.br/clipping, conferido em 08/12/2026"
+}
