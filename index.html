@@ -474,9 +474,8 @@ dialog::backdrop{background:rgba(10,5,2,.65)}
 body.listening{padding-bottom:170px}
 body.listening .selo{display:none}
 #cifraModal{max-width:min(860px,94vw)}
-.cifra-wrap{position:relative;aspect-ratio:3/4;max-height:68vh;background:#fff;margin-top:6px}
-.cifra-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-#cifraModal .row a{font:700 24px "Caveat",cursive;color:var(--red);text-decoration:none;border-bottom:3px solid var(--red)}
+.cifra-wrap{max-height:68vh;overflow:auto;background:#fff;margin-top:6px}
+.cifra-wrap img{display:block;width:100%;height:auto}
 .musicos{margin-top:28px;padding:22px;border:2px dashed var(--acc);border-radius:10px}
 .musicos h3{font:400 26px "Rye",serif;margin:0 0 6px}
 .musicos form{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:12px}
@@ -490,7 +489,6 @@ body.listening .selo{display:none}
 .lista-cifras .acts{display:flex;gap:14px;flex-wrap:wrap;margin-top:2px}
 .cifra-btn{font:700 20px "Caveat",cursive;color:var(--red);background:none;border:0;border-bottom:2px solid var(--red);cursor:pointer;padding:0;min-height:30px}
 .cifra-em-breve{font:700 19px "Caveat",cursive;color:var(--mute)}
-.lista-cifras a.dl{font:700 20px "Caveat",cursive;color:var(--red);text-decoration:none;border-bottom:2px solid var(--red)}
 </style>
 <footer class="bis" id="contato" data-act="Bis!">
   <p class="hand" style="color:#e9cfa0">Fim do programa. Mas o público pede…</p>
@@ -531,8 +529,8 @@ body.listening .selo{display:none}
 <dialog id="cifraModal" aria-labelledby="cifraTitle">
   <div class="dlg cifra-dlg">
     <h3 id="cifraTitle">Cifra</h3>
-    <div class="cifra-wrap"><iframe id="cifraFrame" title="Cifra em PDF"></iframe></div>
-    <div class="row"><a id="cifraDownload" href="#" download>Baixar PDF ↓</a><button type="button" id="cifraClose">fechar</button></div>
+    <div class="cifra-wrap" id="cifraPages"></div>
+    <div class="row"><button type="button" id="cifraClose">fechar</button></div>
   </div>
 </dialog>
 <div id="audioBar" hidden>
@@ -683,22 +681,23 @@ $('#lado').addEventListener('click',e=>{const b=e.target.closest('.play');if(!b)
    que lê o RSS público do YouTube e grava data/videos.json. Sem chave de API. */
 const VIDEOS_FALLBACK=[{id:'2qXk-Lxwx4s',t:'A Barata Diz que Tem | Violerim | Projeto Culturando OVBA',d:'2026-07-01'},{id:'GOCaVJFZgdM',t:'Peixe Vivo | Violerim | Projeto Culturando OVBA',d:'2026-07-01'},{id:'cWKjmMRLLlE',t:'Andorinha Preta | Violerim | Projeto Culturando OVBA',d:'2026-06-30'},{id:'33-WmsDl0rs',t:'Estória da Coca (Abóbora) | Violerim | Projeto Culturando OVBA',d:'2026-06-30'}];
 const renderVideos=VIDEOS=>{window.__latest=VIDEOS;$('#quadros').innerHTML=VIDEOS.map(v=>{const u='https://www.youtube.com/watch?v='+encodeURIComponent(v.id);const bg=` style="background-image:url(https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/hqdefault.jpg)"`;return `<a class="quadro yt-link" href="${u}" data-yt="${esc(v.id)}" data-yt-title="${esc(v.t)}"${bg}><span>${esc(v.t)}</span></a>`}).join('')};
-const DATA_V='20261208k';
+const DATA_V='20261208l';
 fetch(`data/videos.json?v=${DATA_V}`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>renderVideos((j.videos||[]).slice(0,4))).catch(()=>renderVideos(VIDEOS_FALLBACK));
 /* ===== Cifras em PDF + área dos músicos ===== */
 let CIFRAS={publicas:[],restritas:[]};
-const cifraDlg=$('#cifraModal'),cifraFrame=$('#cifraFrame');
-const openCifra=(pdf,title)=>{if(!pdf)return;$('#cifraTitle').textContent='Cifra · '+title;const clean=pdf.split('#')[0];cifraFrame.src=pdf;const dl=$('#cifraDownload');dl.href=clean;dl.setAttribute('download',clean.split('/').pop());try{cifraDlg.showModal()}catch(e){cifraDlg.setAttribute('open','')}};
-const closeCifra=()=>{cifraFrame.src='';if(cifraDlg.open)cifraDlg.close()};
+const cifraDlg=$('#cifraModal'),cifraPages=$('#cifraPages');
+const cifraByTitle=new Map();
+const openCifra=title=>{const c=cifraByTitle.get(title);if(!c||!c.paginas||!c.paginas.length)return;$('#cifraTitle').textContent='Cifra · '+title;cifraPages.innerHTML=c.paginas.map((pg,i)=>`<img src="${esc(pg)}" alt="Página ${i+1} da cifra de ${esc(title)}"${i?' loading="lazy"':''}>`).join('');cifraPages.scrollTop=0;try{cifraDlg.showModal()}catch(e){cifraDlg.setAttribute('open','')}};
+const closeCifra=()=>{cifraPages.innerHTML='';if(cifraDlg.open)cifraDlg.close()};
 $('#cifraClose').addEventListener('click',closeCifra);
 cifraDlg.addEventListener('click',e=>{if(e.target===cifraDlg)closeCifra()});
-const addCifraButtons=()=>{const map=new Map(CIFRAS.publicas.map(c=>[c.titulo,c.pdf]));$$('#lado li').forEach(li=>{if(li.querySelector('.cifra-btn,.cifra-em-breve'))return;const t=(li.firstChild&&li.firstChild.textContent||'').trim();const acts=li.querySelector('.acts');if(!acts)return;const pdf=map.get(t);if(pdf){const b=document.createElement('button');b.type='button';b.className='cifra-btn';b.textContent='♪ ver cifra';b.dataset.pdf=pdf;b.dataset.title=t;acts.appendChild(b)}else{const s=document.createElement('span');s.className='cifra-em-breve';s.textContent='cifra em breve';acts.appendChild(s)}})};
-const renderRestritas=()=>{$('#listaRestrita').innerHTML=CIFRAS.restritas.map(c=>`<li>${esc(c.titulo)}${c.autor?`<span> — ${esc(c.autor)}</span>`:''}<span class="acts"><button type="button" class="cifra-btn" data-pdf="${esc(c.pdf)}" data-title="${esc(c.titulo)}">♪ ver cifra</button><a class="dl" href="${esc(c.pdf.split('#')[0])}" download>Baixar PDF ↓</a></span></li>`).join('')};
+const addCifraButtons=()=>{const map=new Map(CIFRAS.publicas.map(c=>[c.titulo,c]));$$('#lado li').forEach(li=>{if(li.querySelector('.cifra-btn,.cifra-em-breve'))return;const t=(li.firstChild&&li.firstChild.textContent||'').trim();const acts=li.querySelector('.acts');if(!acts)return;const c=map.get(t);if(c&&c.paginas&&c.paginas.length){const b=document.createElement('button');b.type='button';b.className='cifra-btn';b.textContent='♪ ver cifra';b.dataset.title=t;acts.appendChild(b)}else{const s=document.createElement('span');s.className='cifra-em-breve';s.textContent='cifra em breve';acts.appendChild(s)}})};
+const renderRestritas=()=>{$('#listaRestrita').innerHTML=CIFRAS.restritas.map(c=>`<li>${esc(c.titulo)}${c.autor?`<span> — ${esc(c.autor)}</span>`:''}<span class="acts"><button type="button" class="cifra-btn" data-title="${esc(c.titulo)}">♪ ver cifra</button></span></li>`).join('')};
 const setLogado=on=>{$('#loginForm').hidden=on;$('#areaLogada').hidden=!on;if(on)renderRestritas()};
 $('#loginForm').addEventListener('submit',e=>{e.preventDefault();const u=$('#loginUser').value.trim(),p=$('#loginPass').value;if(u==='Admin'&&p==='Senha@'+new Date().getFullYear()){sessionStorage.setItem('ovba-musicos','1');$('#loginErro').hidden=true;$('#loginPass').value='';setLogado(true)}else{$('#loginErro').hidden=false}});
 $('#logoutBtn').addEventListener('click',()=>{sessionStorage.removeItem('ovba-musicos');setLogado(false)});
-document.addEventListener('click',e=>{const b=e.target.closest('.cifra-btn');if(b)openCifra(b.dataset.pdf,b.dataset.title)});
-fetch(`data/cifras.json?v=${DATA_V}`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{CIFRAS=j;addCifraButtons();if(sessionStorage.getItem('ovba-musicos'))setLogado(true)}).catch(()=>{});
+document.addEventListener('click',e=>{const b=e.target.closest('.cifra-btn');if(b)openCifra(b.dataset.title)});
+fetch(`data/cifras.json?v=${DATA_V}`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{CIFRAS=j;[...j.publicas,...j.restritas].forEach(c=>cifraByTitle.set(c.titulo,c));addCifraButtons();if(sessionStorage.getItem('ovba-musicos'))setLogado(true)}).catch(()=>{});
 /* FOTOS: o Instagram não tem feed público sem token. data/photos.json é atualizado
    manualmente (ou pela Action, quando houver token do Meta — ver README). Sem ele,
    os cartões abaixo levam ao perfil, onde estão as fotos mais recentes. */

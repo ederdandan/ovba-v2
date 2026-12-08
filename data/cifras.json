@@ -3,139 +3,261 @@
     {
       "titulo": "Tristeza do Jeca",
       "autor": "Angelino de Oliveira",
-      "pdf": "assets/cifras/15-repertorio-d.pdf#page=3"
+      "pdf": "assets/cifras/15-repertorio-d.pdf#page=3",
+      "paginas": [
+        "assets/cifras-img/tristeza-do-jeca-p1.jpg"
+      ]
     },
     {
       "titulo": "Chalana",
       "autor": "Mário Zan e Arlindo Pinto",
-      "pdf": "assets/cifras/chalana.pdf"
+      "pdf": "assets/cifras/chalana.pdf",
+      "paginas": [
+        "assets/cifras-img/chalana-p1.jpg",
+        "assets/cifras-img/chalana-p2.jpg"
+      ]
     },
     {
       "titulo": "Romaria",
       "autor": "Renato Teixeira",
-      "pdf": "assets/cifras/romaria.pdf"
+      "pdf": "assets/cifras/romaria.pdf",
+      "paginas": [
+        "assets/cifras-img/romaria-p1.jpg",
+        "assets/cifras-img/romaria-p2.jpg",
+        "assets/cifras-img/romaria-p3.jpg"
+      ]
     },
     {
       "titulo": "Cuitelinho",
       "autor": "folclore, rec. Paulo Vanzolini",
-      "pdf": "assets/cifras/cuitelinho.pdf"
+      "pdf": "assets/cifras/cuitelinho.pdf",
+      "paginas": [
+        "assets/cifras-img/cuitelinho-p1.jpg",
+        "assets/cifras-img/cuitelinho-p2.jpg",
+        "assets/cifras-img/cuitelinho-p3.jpg"
+      ]
     },
     {
       "titulo": "Pagode em Brasília",
       "autor": "Teddy Vieira e Lourival dos Santos",
-      "pdf": "assets/cifras/pagode-em-brasilia.pdf"
+      "pdf": "assets/cifras/pagode-em-brasilia.pdf",
+      "paginas": [
+        "assets/cifras-img/pagode-em-brasilia-p1.jpg",
+        "assets/cifras-img/pagode-em-brasilia-p2.jpg",
+        "assets/cifras-img/pagode-em-brasilia-p3.jpg"
+      ]
     },
     {
       "titulo": "Rio de Lágrimas",
       "autor": "Tião Carreiro, Piraci e Lourival dos Santos",
-      "pdf": "assets/cifras/rio-de-lagrimas.pdf"
+      "pdf": "assets/cifras/rio-de-lagrimas.pdf",
+      "paginas": [
+        "assets/cifras-img/rio-de-lagrimas-p1.jpg",
+        "assets/cifras-img/rio-de-lagrimas-p2.jpg"
+      ]
     },
     {
       "titulo": "Tocando em Frente",
       "autor": "Almir Sater e Renato Teixeira",
-      "pdf": "assets/cifras/tocando-em-frente.pdf"
+      "pdf": "assets/cifras/tocando-em-frente.pdf",
+      "paginas": [
+        "assets/cifras-img/tocando-em-frente-p1.jpg",
+        "assets/cifras-img/tocando-em-frente-p2.jpg",
+        "assets/cifras-img/tocando-em-frente-p3.jpg"
+      ]
     }
   ],
   "restritas": [
     {
       "titulo": "Asa Branca",
       "autor": "",
-      "pdf": "assets/cifras/asa-branca.pdf"
+      "pdf": "assets/cifras/asa-branca.pdf",
+      "paginas": [
+        "assets/cifras-img/asa-branca-p1.jpg"
+      ]
     },
     {
       "titulo": "Menino da Porteira",
       "autor": "",
-      "pdf": "assets/cifras/menino-da-porteira.pdf"
+      "pdf": "assets/cifras/menino-da-porteira.pdf",
+      "paginas": [
+        "assets/cifras-img/menino-da-porteira-p1.jpg",
+        "assets/cifras-img/menino-da-porteira-p2.jpg"
+      ]
     },
     {
       "titulo": "Chico Mineiro",
       "autor": "",
-      "pdf": "assets/cifras/chico-mineiro.pdf"
+      "pdf": "assets/cifras/chico-mineiro.pdf",
+      "paginas": [
+        "assets/cifras-img/chico-mineiro-p1.jpg",
+        "assets/cifras-img/chico-mineiro-p2.jpg"
+      ]
     },
     {
       "titulo": "Saudade de Minha Terra",
       "autor": "",
-      "pdf": "assets/cifras/saudade-de-minha-terra.pdf"
+      "pdf": "assets/cifras/saudade-de-minha-terra.pdf",
+      "paginas": [
+        "assets/cifras-img/saudade-de-minha-terra-p1.jpg",
+        "assets/cifras-img/saudade-de-minha-terra-p2.jpg",
+        "assets/cifras-img/saudade-de-minha-terra-p3.jpg"
+      ]
     },
     {
       "titulo": "Disparada",
       "autor": "",
-      "pdf": "assets/cifras/disparada.pdf"
+      "pdf": "assets/cifras/disparada.pdf",
+      "paginas": [
+        "assets/cifras-img/disparada-p1.jpg",
+        "assets/cifras-img/disparada-p2.jpg",
+        "assets/cifras-img/disparada-p3.jpg"
+      ]
     },
     {
       "titulo": "Hey Jude",
       "autor": "",
-      "pdf": "assets/cifras/hey-jude.pdf"
+      "pdf": "assets/cifras/hey-jude.pdf",
+      "paginas": [
+        "assets/cifras-img/hey-jude-p1.jpg",
+        "assets/cifras-img/hey-jude-p2.jpg",
+        "assets/cifras-img/hey-jude-p3.jpg"
+      ]
     },
     {
       "titulo": "Twist and Shout",
       "autor": "",
-      "pdf": "assets/cifras/twist-and-shout.pdf"
+      "pdf": "assets/cifras/twist-and-shout.pdf",
+      "paginas": [
+        "assets/cifras-img/twist-and-shout-p1.jpg",
+        "assets/cifras-img/twist-and-shout-p2.jpg",
+        "assets/cifras-img/twist-and-shout-p3.jpg"
+      ]
     },
     {
       "titulo": "Boate Azul",
       "autor": "",
-      "pdf": "assets/cifras/boate-azul.pdf"
+      "pdf": "assets/cifras/boate-azul.pdf",
+      "paginas": [
+        "assets/cifras-img/boate-azul-p1.jpg",
+        "assets/cifras-img/boate-azul-p2.jpg",
+        "assets/cifras-img/boate-azul-p3.jpg"
+      ]
     },
     {
       "titulo": "Anunciação",
       "autor": "",
-      "pdf": "assets/cifras/anunciacao.pdf"
+      "pdf": "assets/cifras/anunciacao.pdf",
+      "paginas": [
+        "assets/cifras-img/anunciacao-p1.jpg",
+        "assets/cifras-img/anunciacao-p2.jpg",
+        "assets/cifras-img/anunciacao-p3.jpg"
+      ]
     },
     {
       "titulo": "Índia",
       "autor": "",
-      "pdf": "assets/cifras/india.pdf"
+      "pdf": "assets/cifras/india.pdf",
+      "paginas": [
+        "assets/cifras-img/india-p1.jpg",
+        "assets/cifras-img/india-p2.jpg",
+        "assets/cifras-img/india-p3.jpg"
+      ]
     },
     {
       "titulo": "Eu só quero um xodó",
       "autor": "",
-      "pdf": "assets/cifras/eu-so-quero-um-xodo.pdf"
+      "pdf": "assets/cifras/eu-so-quero-um-xodo.pdf",
+      "paginas": [
+        "assets/cifras-img/eu-so-quero-um-xodo-p1.jpg"
+      ]
     },
     {
       "titulo": "Estrada da Vida",
       "autor": "",
-      "pdf": "assets/cifras/estrada-da-vida.pdf"
+      "pdf": "assets/cifras/estrada-da-vida.pdf",
+      "paginas": [
+        "assets/cifras-img/estrada-da-vida-p1.jpg",
+        "assets/cifras-img/estrada-da-vida-p2.jpg"
+      ]
     },
     {
       "titulo": "Trem do Pantanal",
       "autor": "",
-      "pdf": "assets/cifras/trem-do-pantanal.pdf"
+      "pdf": "assets/cifras/trem-do-pantanal.pdf",
+      "paginas": [
+        "assets/cifras-img/trem-do-pantanal-p1.jpg",
+        "assets/cifras-img/trem-do-pantanal-p2.jpg",
+        "assets/cifras-img/trem-do-pantanal-p3.jpg"
+      ]
     },
     {
       "titulo": "Saudade de Matão",
       "autor": "",
-      "pdf": "assets/cifras/saudade-de-matao.pdf"
+      "pdf": "assets/cifras/saudade-de-matao.pdf",
+      "paginas": [
+        "assets/cifras-img/saudade-de-matao-p1.jpg",
+        "assets/cifras-img/saudade-de-matao-p2.jpg"
+      ]
     },
     {
       "titulo": "Planeta Água",
       "autor": "",
-      "pdf": "assets/cifras/planeta-agua.pdf"
+      "pdf": "assets/cifras/planeta-agua.pdf",
+      "paginas": [
+        "assets/cifras-img/planeta-agua-p1.jpg",
+        "assets/cifras-img/planeta-agua-p2.jpg",
+        "assets/cifras-img/planeta-agua-p3.jpg"
+      ]
     },
     {
       "titulo": "Sobradinho",
       "autor": "",
-      "pdf": "assets/cifras/sobradinho.pdf"
+      "pdf": "assets/cifras/sobradinho.pdf",
+      "paginas": [
+        "assets/cifras-img/sobradinho-p1.jpg",
+        "assets/cifras-img/sobradinho-p2.jpg",
+        "assets/cifras-img/sobradinho-p3.jpg"
+      ]
     },
     {
       "titulo": "Majestade o Sabiá",
       "autor": "",
-      "pdf": "assets/cifras/majestade-o-sabia.pdf"
+      "pdf": "assets/cifras/majestade-o-sabia.pdf",
+      "paginas": [
+        "assets/cifras-img/majestade-o-sabia-p1.jpg",
+        "assets/cifras-img/majestade-o-sabia-p2.jpg"
+      ]
     },
     {
       "titulo": "Amor Distante",
       "autor": "",
-      "pdf": "assets/cifras/amor-distante.pdf"
+      "pdf": "assets/cifras/amor-distante.pdf",
+      "paginas": [
+        "assets/cifras-img/amor-distante-p1.jpg",
+        "assets/cifras-img/amor-distante-p2.jpg"
+      ]
     },
     {
       "titulo": "Encontros & Despedidas",
       "autor": "",
-      "pdf": "assets/cifras/encontros-e-despedidas.pdf"
+      "pdf": "assets/cifras/encontros-e-despedidas.pdf",
+      "paginas": [
+        "assets/cifras-img/encontros-e-despedidas-p1.jpg",
+        "assets/cifras-img/encontros-e-despedidas-p2.jpg",
+        "assets/cifras-img/encontros-e-despedidas-p3.jpg"
+      ]
     },
     {
       "titulo": "A Barata Diz Que Tem",
       "autor": "",
-      "pdf": "assets/cifras/a-barata-diz-que-tem.pdf"
+      "pdf": "assets/cifras/a-barata-diz-que-tem.pdf",
+      "paginas": [
+        "assets/cifras-img/a-barata-diz-que-tem-p1.jpg",
+        "assets/cifras-img/a-barata-diz-que-tem-p2.jpg",
+        "assets/cifras-img/a-barata-diz-que-tem-p3.jpg",
+        "assets/cifras-img/a-barata-diz-que-tem-p4.jpg"
+      ]
     }
   ]
 }
