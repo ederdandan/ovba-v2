@@ -27,7 +27,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--fb);ove
 h2{font:var(--fdi) 800 clamp(34px,5vw,60px)/1.02 var(--fd);margin:0 0 .4em;text-wrap:balance}
 [data-skin=editorial] h2{font-weight:900;text-transform:uppercase;letter-spacing:-.02em}
 p{margin:0 0 1em;max-width:62ch}a{color:inherit}
-.act{padding:clamp(64px,9vw,130px) max(5vw,18px);position:relative}
+.act{padding:clamp(64px,9vw,130px) max(5vw,18px);position:relative;scroll-margin-top:90px}
 .in{max-width:1200px;margin:0 auto}
 .hand{font:700 clamp(22px,2.4vw,28px)/1.2 "Caveat",cursive;color:var(--acc)}
 .wood{font-family:"Rye",Georgia,serif;font-weight:400}
@@ -105,7 +105,7 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}
       <a href="https://www.instagram.com/ovba.atibaia" target="_blank" rel="noopener">Instagram @ovba.atibaia</a><br>
       <a href="https://www.youtube.com/@ovba.atibaia" target="_blank" rel="noopener">YouTube @ovba.atibaia</a><br>
       <a href="https://www.facebook.com/ovba.atibaia" target="_blank" rel="noopener">Facebook @ovba.atibaia</a></p>
-      <p class="versao">Vers&atilde;o 2.0 &middot; publicada em 08/12/2026</p>
+      <p class="versao">Vers&atilde;o 2.1 &middot; publicada em 08/12/2026</p>
     </div>
   </div>
 </div>
@@ -290,11 +290,11 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}
 .mem-sec{background:var(--bg2)}
 .memgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:22px 12px;margin-top:36px}
 .mem{background:none;border:0;cursor:pointer;padding:0;color:var(--fg)}
-.mem .ph{position:relative;width:96px;height:96px;border-radius:50%;margin:0 auto 8px;overflow:hidden;background:var(--acc);box-shadow:0 8px 18px rgba(0,0,0,.3)}
-.mem .ph .ini{position:absolute;inset:0;display:grid;place-items:center;font:400 34px "Rye",serif;color:var(--paper)}
+.mem .ph{display:block;position:relative;width:96px;height:96px;border-radius:50%;margin:0 auto 10px;overflow:hidden;background:var(--pink);border:2px solid var(--acc);box-shadow:0 8px 18px rgba(0,0,0,.3);box-sizing:border-box}
+.mem .ph .ini{position:absolute;inset:0;display:grid;place-items:center;font:400 34px "Rye",serif;font-style:normal;color:var(--paper)}
 .mem .ph img{position:relative;width:100%;height:100%;object-fit:cover;display:block}
-.mem b{display:block;font:700 20px/1.1 "Caveat",cursive}
-.mem span{font-size:14px;color:var(--mute)}
+.mem b{display:block;font:600 17px/1.25 var(--fb)}
+.mem>span{display:block;font-size:14px;line-height:1.3;color:var(--mute)}
 .cad{background:var(--paper) linear-gradient(90deg,transparent calc(max(5vw,18px) + 46px),rgba(200,40,40,.45) calc(max(5vw,18px) + 46px) calc(max(5vw,18px) + 48px),transparent 0);color:var(--pink)}
 .cad::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 33px,rgba(70,110,170,.25) 33px 34px);pointer-events:none}
 .cad .in{position:relative;padding-left:60px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px}
@@ -363,7 +363,7 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}
   <div class="in">
     <p class="hand">Quem faz a OVBA</p>
     <h2>Os violeiros e as vozes</h2>
-    <p>Toque numa foto para ver maior. As fotos são as do site original da OVBA.</p>
+    <p>Toque num integrante para ver mais. As fotos de cada um estão no site original da OVBA.</p>
     <div class="memgrid" id="memgrid"></div>
     <p class="note" style="margin-top:26px"><a href="https://www.ovba.com.br/integrantes" target="_blank" rel="noopener">ver os integrantes no site original ↗</a></p>
   </div>
@@ -438,7 +438,7 @@ dialog::backdrop{background:rgba(10,5,2,.65)}
 .yt-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 #photoModal{max-width:min(640px,94vw)}
 .photo-dlg img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:var(--bg2)}
-.photo-dlg .photo-ini{width:180px;height:180px;border-radius:50%;margin:0 auto;background:var(--acc);display:grid;place-items:center;font:400 64px "Rye",serif;color:var(--paper)}
+.photo-dlg .photo-ini{width:180px;height:180px;border-radius:50%;margin:0 auto;background:var(--pink);border:3px solid var(--acc);display:grid;place-items:center;font:400 64px "Rye",serif;font-style:normal;color:var(--paper)}
 .photo-dlg .photo-date{font:700 20px "Caveat",cursive;color:var(--mute);margin:6px 0 0}
 .photo-dlg .photo-desc{font-size:16px;line-height:1.55;white-space:pre-line;max-height:38vh;overflow:auto;margin:10px 0 0;padding-right:6px}
 #photoModal .row a{font:700 24px "Caveat",cursive;color:var(--red);text-decoration:none;border-bottom:3px solid var(--red)}
@@ -643,7 +643,7 @@ $('#lado').addEventListener('click',e=>{const b=e.target.closest('.play');if(!b)
    que lê o RSS público do YouTube e grava data/videos.json. Sem chave de API. */
 const VIDEOS_FALLBACK=[{id:'2qXk-Lxwx4s',t:'A Barata Diz que Tem | Violerim | Projeto Culturando OVBA',d:'2026-07-01'},{id:'GOCaVJFZgdM',t:'Peixe Vivo | Violerim | Projeto Culturando OVBA',d:'2026-07-01'},{id:'cWKjmMRLLlE',t:'Andorinha Preta | Violerim | Projeto Culturando OVBA',d:'2026-06-30'},{id:'33-WmsDl0rs',t:'Estória da Coca (Abóbora) | Violerim | Projeto Culturando OVBA',d:'2026-06-30'}];
 const renderVideos=VIDEOS=>{window.__latest=VIDEOS;$('#quadros').innerHTML=VIDEOS.map(v=>{const u='https://www.youtube.com/watch?v='+encodeURIComponent(v.id);const bg=` style="background-image:url(https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/hqdefault.jpg)"`;return `<a class="quadro yt-link" href="${u}" data-yt="${esc(v.id)}" data-yt-title="${esc(v.t)}"${bg}><span>${esc(v.t)}</span></a>`}).join('')};
-const DATA_V='20261208h';
+const DATA_V='20261208i';
 fetch(`data/videos.json?v=${DATA_V}`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>renderVideos((j.videos||[]).slice(0,4))).catch(()=>renderVideos(VIDEOS_FALLBACK));
 /* FOTOS: o Instagram não tem feed público sem token. data/photos.json é atualizado
    manualmente (ou pela Action, quando houver token do Meta — ver README). Sem ele,
