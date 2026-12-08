@@ -69,7 +69,8 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}
 .fontset button:hover{background:var(--pink);color:var(--paper)}
 .fontset span{font:700 24px "Caveat",cursive;min-width:3.2em;text-align:center}
 .versao{font:700 14px var(--fb);letter-spacing:.1em;color:var(--mute);margin:30px 0 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.25)}
-.x{position:fixed;top:18px;right:18px;z-index:3;width:52px;height:52px;border-radius:50%;border:2px solid var(--pink);background:var(--paper);color:var(--pink);font:700 30px/1 "Caveat",cursive;cursor:pointer}
+.x{position:fixed;top:110px;right:max(6vw,22px);z-index:3;width:52px;height:52px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:50%;border:2px solid var(--pink);background:var(--paper);color:var(--pink);cursor:pointer}
+.x svg{width:22px;height:22px;display:block}
 @media(max-width:760px){.prog .in{grid-template-columns:1fr}}
 </style>
 <button class="rose" id="roseBtn" aria-expanded="false" aria-controls="prog" aria-label="Abrir o programa (menu)">
@@ -80,7 +81,7 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}
 
 <div class="prog" id="prog" role="dialog" aria-modal="true" aria-label="Programa do site">
   <div class="cur l"></div><div class="cur r"></div>
-  <button class="x" id="closeProg" aria-label="Fechar programa">×</button>
+  <button class="x" id="closeProg" aria-label="Fechar programa"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
   <div class="in">
     <div>
       <h3>Programa da noite</h3>
@@ -108,7 +109,7 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}
       <a href="https://www.instagram.com/ovba.atibaia" target="_blank" rel="noopener">Instagram @ovba.atibaia</a><br>
       <a href="https://www.youtube.com/@ovba.atibaia" target="_blank" rel="noopener">YouTube @ovba.atibaia</a><br>
       <a href="https://www.facebook.com/ovba.atibaia" target="_blank" rel="noopener">Facebook @ovba.atibaia</a></p>
-      <p class="versao">Vers&atilde;o 2.4 &middot; publicada em 08/12/2026</p>
+      <p class="versao">Vers&atilde;o 2.5 &middot; publicada em 08/12/2026</p>
     </div>
   </div>
 </div>
@@ -695,7 +696,7 @@ $('#lado').addEventListener('click',e=>{const b=e.target.closest('.play');if(!b)
    que lê o RSS público do YouTube e grava data/videos.json. Sem chave de API. */
 const VIDEOS_FALLBACK=[{id:'2qXk-Lxwx4s',t:'A Barata Diz que Tem | Violerim | Projeto Culturando OVBA',d:'2026-07-01'},{id:'GOCaVJFZgdM',t:'Peixe Vivo | Violerim | Projeto Culturando OVBA',d:'2026-07-01'},{id:'cWKjmMRLLlE',t:'Andorinha Preta | Violerim | Projeto Culturando OVBA',d:'2026-06-30'},{id:'33-WmsDl0rs',t:'Estória da Coca (Abóbora) | Violerim | Projeto Culturando OVBA',d:'2026-06-30'}];
 const renderVideos=VIDEOS=>{window.__latest=VIDEOS;$('#quadros').innerHTML=VIDEOS.map(v=>{const u='https://www.youtube.com/watch?v='+encodeURIComponent(v.id);const bg=` style="background-image:url(https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/hqdefault.jpg)"`;return `<a class="quadro yt-link" href="${u}" data-yt="${esc(v.id)}" data-yt-title="${esc(v.t)}"${bg}><span>${esc(v.t)}</span></a>`}).join('')};
-const DATA_V='20261208n';
+const DATA_V='20261208o';
 fetch(`data/videos.json?v=${DATA_V}`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>renderVideos((j.videos||[]).slice(0,4))).catch(()=>renderVideos(VIDEOS_FALLBACK));
 /* ===== Cifras em PDF + área dos músicos ===== */
 let CIFRAS={publicas:[],restritas:[]};
