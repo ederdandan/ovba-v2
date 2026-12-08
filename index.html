@@ -109,7 +109,7 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}
       <a href="https://www.instagram.com/ovba.atibaia" target="_blank" rel="noopener">Instagram @ovba.atibaia</a><br>
       <a href="https://www.youtube.com/@ovba.atibaia" target="_blank" rel="noopener">YouTube @ovba.atibaia</a><br>
       <a href="https://www.facebook.com/ovba.atibaia" target="_blank" rel="noopener">Facebook @ovba.atibaia</a></p>
-      <p class="versao">Vers&atilde;o 2.5 &middot; publicada em 08/12/2026</p>
+      <p class="versao">Vers&atilde;o 2.6 &middot; publicada em 08/12/2026</p>
     </div>
   </div>
 </div>
@@ -183,6 +183,18 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}
 .vbtns button{width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
 @media(max-width:760px){.histtxt{grid-template-columns:1fr}}
 </style>
+<style>
+.sobre{margin-top:44px}
+.mvv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px}
+.mvv article{background:var(--paper);color:var(--pink);padding:20px 22px;box-shadow:0 10px 22px rgba(0,0,0,.2);transform:rotate(var(--r,0deg))}
+.mvv article:nth-child(1){--r:-1.2deg}.mvv article:nth-child(2){--r:1deg}.mvv article:nth-child(3){--r:-.6deg}
+.mvv h3{font:400 26px "Rye",serif;margin:0 0 8px;color:var(--red)}
+.mvv p{margin:0;font-size:15px}
+.titulos{margin-top:30px}
+.titulos h3{font:400 26px "Rye",serif;margin:0 0 10px;color:var(--red)}
+.titulos ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.titulos li{font-size:15px;border-bottom:1px dotted var(--mute);padding-bottom:8px}
+</style>
 <section class="act hist" id="historia" data-act="Primeiro ato · A história">
   <div class="in">
     <p class="hand">Primeiro ato</p>
@@ -193,6 +205,24 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}
         <p>Com o violeiro e pesquisador Ivan Vilela como padrinho, a OVBA se tornou Ponto de Cultura e segue formando novos violeiros na cidade.</p>
       </div>
       <aside>“Viola não se aprende sozinho: aprende-se em roda.”</aside>
+    </div>
+    <div class="sobre">
+      <div class="mvv">
+        <article><h3>Missão</h3><p>Difundir a Viola Brasileira, também conhecida como viola caipira, valorizando sua tradição e compartilhando a riqueza da cultura popular por meio de apresentações, oficinas e ações educativas, mantendo viva a história e a sonoridade singular da viola.</p></article>
+        <article><h3>Visão</h3><p>Ser referência nacional na promoção da cultura popular, enriquecendo a sociedade por meio das diversas expressões artísticas e destacando o protagonismo da viola brasileira/caipira.</p></article>
+        <article><h3>Valor</h3><p>Preservar a identidade cultural brasileira, promovendo inclusão social, diversidade e respeito às raízes populares, incentivando o crescimento coletivo e transmitindo essa harmonia e união à comunidade.</p></article>
+      </div>
+      <div class="titulos">
+        <h3>Títulos e premiações</h3>
+        <ul>
+          <li><b>Ponto de Cultura</b> — Atibaia/SP</li>
+          <li><b>Utilidade Pública Estadual</b> e <b>Municipal</b> (Atibaia/SP)</li>
+          <li><b>Prêmio Inezita Barroso</b> (2023) — Assembleia Legislativa do Estado de São Paulo</li>
+          <li><b>Premiação para Ponto de Cultura</b> — ProAC Edital 051/2022</li>
+          <li><b>Prêmio Reconhecimento da Contribuição à Cultura de Atibaia</b> — Edital 002/2020 (Lei Aldir Blanc)</li>
+          <li><b>Premiação para Ponto de Cultura (Kit Audiovisual)</b> — ProAC Edital 049/2018</li>
+        </ul>
+      </div>
     </div>
     <div class="varal" id="varal" tabindex="0" aria-label="Linha do tempo em folhetos de cordel"></div>
     <div class="vbtns"><button id="vprev" aria-label="Folheto anterior">←</button><button id="vnext" aria-label="Próximo folheto">→</button></div>
@@ -342,6 +372,26 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}
 </section>
 
 <style>
+.proj{background:var(--bg)}
+.projgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px;margin-top:36px}
+.projcard{background:var(--paper);color:var(--pink);padding:24px 22px 26px;box-shadow:0 14px 28px rgba(0,0,0,.25);transform:rotate(var(--r,0deg))}
+.projcard:nth-child(odd){--r:-1deg}.projcard:nth-child(even){--r:1deg}
+.projcard small{display:block;font:700 13px/1 var(--fb);letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.projcard h3{font:var(--fdi) 800 24px/1.15 var(--fd);margin:12px 0 4px}
+.projcard .edital{font:700 21px "Caveat",cursive;color:var(--red)}
+.projcard p{font-size:15px;margin:12px 0 0}
+</style>
+<section class="act proj" id="projetos" data-act="Quinto ato · Os projetos">
+  <div class="in">
+    <p class="hand">Quinto ato</p>
+    <h2>Os projetos que levam a viola adiante</h2>
+    <p>Projetos contemplados em editais públicos, com ações gratuitas em Atibaia e região — é assim que a OVBA chega a quem não pode ir ao teatro.</p>
+    <div class="projgrid" id="projGrid"></div>
+    <p class="note" style="margin-top:26px">Quer levar um projeto para a sua cidade ou escola? <a data-wa="geral" href="#">fale com a produção →</a></p>
+  </div>
+</section>
+
+<style>
 .ct{background:var(--bg)}
 .ingresso{display:grid;grid-template-columns:minmax(0,1fr) 190px;margin-top:36px;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35));max-width:1000px}
 .ing-main,.ing-stub{background:var(--paper);color:var(--pink);padding:clamp(22px,4vw,44px)}
@@ -420,6 +470,49 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}
     <div class="carimbos" id="carimbos"></div>
   </div>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3"/></filter></svg>
+</section>
+
+<style>
+.clip{background:var(--bg)}
+.clip-ano{margin-top:36px}
+.clip-ano h3{font:400 clamp(48px,8vw,80px)/1 "Rye",serif;margin:0 0 14px;color:var(--acc)}
+.cliplist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:18px}
+.clipcard{background:var(--paper);color:var(--pink);padding:20px 22px;box-shadow:0 10px 22px rgba(0,0,0,.2);transform:rotate(var(--r,0deg))}
+.clipcard:nth-child(odd){--r:-1deg}.clipcard:nth-child(even){--r:1deg}
+.clipcard b{display:block;font:var(--fdi) 800 22px/1.2 var(--fd)}
+.clipcard span{display:block;font:700 20px "Caveat",cursive;color:var(--red);margin-top:6px}
+.parc{background:var(--bg2)}
+.parcgrid{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+.parcgrid a{display:inline-flex;align-items:center;gap:10px;background:var(--paper);color:var(--pink);text-decoration:none;padding:14px 18px;box-shadow:0 8px 18px rgba(0,0,0,.2);transform:rotate(var(--r,0deg));font:600 17px/1.2 var(--fb)}
+.parcgrid a:nth-child(odd){--r:-1deg}.parcgrid a:nth-child(even){--r:1deg}
+.parcgrid a:hover{transform:rotate(0) translateY(-3px)}
+.parcgrid .ini{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--pink);color:var(--paper);font:400 16px "Rye",serif;flex:none}
+.parcgrid small{display:block;font:700 15px "Caveat",cursive;color:var(--red)}
+.apoio{margin-top:36px;background:var(--paper);color:var(--pink);padding:22px 24px;box-shadow:0 10px 22px rgba(0,0,0,.2);max-width:900px}
+.apoio h3{font:400 26px "Rye",serif;margin:0 0 8px;color:var(--red)}
+.apoio p{margin:0;font-size:15px}
+</style>
+<section class="act clip" id="clipping" data-act="Clipping · Por onde passamos">
+  <div class="in">
+    <p class="hand">Na imprensa e na cidade</p>
+    <h2>Por onde a OVBA já passou</h2>
+    <p>Festas, escolas e encontros solidários — um recorte do que a orquestra levou para Atibaia e região.</p>
+    <div id="clipList"></div>
+  </div>
+</section>
+
+<section class="act parc" id="parceiros" data-act="Quem apoia a OVBA">
+  <div class="in">
+    <p class="hand">Parceiros</p>
+    <h2>Quem apoia a OVBA</h2>
+    <p>Empresas, veículos e pessoas que acreditam na viola caipira e ajudam a orquestra a seguir tocando.</p>
+    <div class="parcgrid" id="parcGrid"></div>
+    <div class="apoio">
+      <h3>Apoio institucional</h3>
+      <p id="apoioTxt"></p>
+    </div>
+    <p style="margin-top:26px"><a class="cta-hand" data-wa="patrocinio" href="#">quero patrocinar →</a></p>
+  </div>
 </section>
 
 <style>
@@ -696,7 +789,7 @@ $('#lado').addEventListener('click',e=>{const b=e.target.closest('.play');if(!b)
    que lê o RSS público do YouTube e grava data/videos.json. Sem chave de API. */
 const VIDEOS_FALLBACK=[{id:'2qXk-Lxwx4s',t:'A Barata Diz que Tem | Violerim | Projeto Culturando OVBA',d:'2026-07-01'},{id:'GOCaVJFZgdM',t:'Peixe Vivo | Violerim | Projeto Culturando OVBA',d:'2026-07-01'},{id:'cWKjmMRLLlE',t:'Andorinha Preta | Violerim | Projeto Culturando OVBA',d:'2026-06-30'},{id:'33-WmsDl0rs',t:'Estória da Coca (Abóbora) | Violerim | Projeto Culturando OVBA',d:'2026-06-30'}];
 const renderVideos=VIDEOS=>{window.__latest=VIDEOS;$('#quadros').innerHTML=VIDEOS.map(v=>{const u='https://www.youtube.com/watch?v='+encodeURIComponent(v.id);const bg=` style="background-image:url(https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/hqdefault.jpg)"`;return `<a class="quadro yt-link" href="${u}" data-yt="${esc(v.id)}" data-yt-title="${esc(v.t)}"${bg}><span>${esc(v.t)}</span></a>`}).join('')};
-const DATA_V='20261208o';
+const DATA_V='20261208p';
 fetch(`data/videos.json?v=${DATA_V}`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>renderVideos((j.videos||[]).slice(0,4))).catch(()=>renderVideos(VIDEOS_FALLBACK));
 /* ===== Cifras em PDF + área dos músicos ===== */
 let CIFRAS={publicas:[],restritas:[]};
@@ -755,6 +848,18 @@ const initials=n=>n.split(' ').map(w=>w[0]).filter(Boolean).slice(0,2).join('').
 const renderMembers=M=>{window.__members=M;$('#memgrid').innerHTML=M.map((m,i)=>`<button type="button" class="mem" data-mem="${i}"><span class="ph"><i class="ini">${esc(initials(m.name))}</i>${m.img?`<img src="${esc(m.img)}" alt="" loading="lazy" onerror="this.remove()">`:''}</span><b>${esc(m.name)}</b><span>${esc(m.role||'')}</span></button>`).join('')};
 fetch(`data/members.json?v=${DATA_V}`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>renderMembers(j.members||[])).catch(()=>{$('#memgrid').innerHTML='<p class="note">Não foi possível carregar as fotos agora — <a href="https://www.ovba.com.br/integrantes" target="_blank" rel="noopener">ver os integrantes no site original ↗</a></p>'});
 document.addEventListener('click',e=>{const mb=e.target.closest('.mem');if(mb){const m=(window.__members||[])[+mb.dataset.mem];if(m)showPhotoModal({img:m.img||'',initials:initials(m.name),title:m.name,sub:m.role||'',desc:'',link:m.instagram||'',linkText:m.instagram?'ver no Instagram ↗':''})}});
+
+/* ===== Projetos, Clipping e Parceiros (data/*.json, com fallback) ===== */
+const PROJ_FALLBACK=[{titulo:'Culturando OVBA',edital:'ProAC Edital 048/2024',ano:'2025/2026',status:'em execução',descricao:'Série de ações culturais gratuitas em Atibaia/SP, nas áreas urbanas, rurais e periféricas, em espaços públicos como centros comunitários, escolas da rede pública, teatros e centros culturais: cursos, oficinas, apresentações artísticas, ensaios, eventos culturais e ações educativas.'},{titulo:'OVBA Pontuando Cultura',edital:'ProAC Edital 041/2023',ano:'2024',status:'executado',descricao:'Projeto com ênfase na linguagem musical, diversificando as atividades do Ponto de Cultura OVBA: apresentações musicais, workshops e oficinas de economia criativa, mentoria técnica para os violeiros, contação de histórias e evento de encerramento com a orquestra.'},{titulo:'Viola nos 4 Cantos da Cidade',edital:'ProAC Edital 41/2021',ano:'2022',status:'executado',descricao:'Levar a cultura violeira aos locais mais afastados do centro urbano de Atibaia/SP: espetáculo musical, explanação sobre lutheria, aulão básico de viola e valorização dos talentos locais. Todas as atividades gratuitas.'},{titulo:'Escoviola Digital',edital:'Edital do município de Atibaia 003/2020 (Lei Aldir Blanc)',ano:'2020',status:'executado',descricao:'Curso gratuito online de Viola Brasileira, sem restrição de idade nem de conhecimento prévio: vídeo-aulas de conceitos, batidas e acordes, mais apostila digital. Material disponível no grupo do Facebook “OVBA – Escoviola Digital”.'}];
+const renderProjetos=P=>{$('#projGrid').innerHTML=P.map(p=>`<article class="projcard"><small>${esc(p.status||'')} · ${esc(p.ano||'')}</small><h3>${esc(p.titulo)}</h3><span class="edital">${esc(p.edital||'')}</span><p>${esc(p.descricao||'')}</p></article>`).join('')};
+fetch(`data/projetos.json?v=${DATA_V}`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>renderProjetos(j.projetos||PROJ_FALLBACK)).catch(()=>renderProjetos(PROJ_FALLBACK));
+const CLIP_FALLBACK=[{ano:2025,evento:'Festa das Flores e Morango',local:'Atibaia/SP'},{ano:2025,evento:'Escola Eva Vallejo — Comemoração 20 anos',local:'Atibaia/SP'},{ano:2024,evento:'Conexão Solidária',local:'Caçapava/SP'}];
+const renderClipping=IT=>{const anos=[...new Set(IT.map(x=>x.ano))].sort((a,b)=>b-a);$('#clipList').innerHTML=anos.map(a=>`<div class="clip-ano"><h3>${a}</h3><div class="cliplist">${IT.filter(x=>x.ano===a).map(x=>`<article class="clipcard"><b>${esc(x.evento)}</b><span>${esc(x.local||'')}</span></article>`).join('')}</div></div>`).join('')};
+fetch(`data/clipping.json?v=${DATA_V}`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>renderClipping(j.itens||CLIP_FALLBACK)).catch(()=>renderClipping(CLIP_FALLBACK));
+const PARC_FALLBACK=[{nome:'JJM Engenharia',instagram:'jjm_engenharia'},{nome:'Sol Nardini',instagram:'sol.nardini'},{nome:'Jornal Estância de Atibaia',instagram:'jornalestanciadeatibaia'},{nome:'Jennifer Diniz Fotografia',instagram:'jenniferdiniz_fotografia'},{nome:'Constec Contábil',instagram:'consteccontabil'},{nome:'Machado da Costa Adv',instagram:'machadodacostaadv'},{nome:'Inglês com Silvia',instagram:'inglescomsilvia'},{nome:'Atibolos',instagram:'atibolos'},{nome:'Carnes JM',instagram:'carnes_jm'},{nome:'Hospital Veterinário Atibaia',instagram:'hospitalveterinarioatibaia'},{nome:'Delícias da Ângela',instagram:'deliciasdaangela2007'},{nome:'Espaço Nardini',instagram:'espaconardini'}];
+const APOIO_TXT='Projeto Culturando OVBA, contemplado no Edital ProAC/PNCV nº 048/2024, realizado com recursos da Política Nacional Aldir Blanc de Fomento à Cultura (PNAB), em sintonia com a Política Nacional de Cultura Viva (PNCV), por meio do Ministério da Cultura, e operacionalizado pela Secretaria da Cultura, Economia e Indústria Criativas do Governo do Estado de São Paulo.';
+const renderParceiros=(P,apoio)=>{$('#parcGrid').innerHTML=P.map(p=>`<a href="https://www.instagram.com/${esc(p.instagram)}" target="_blank" rel="noopener"><span class="ini">${esc(initials(p.nome))}</span><span>${esc(p.nome)}<small>@${esc(p.instagram)}</small></span></a>`).join('');$('#apoioTxt').textContent=apoio||APOIO_TXT};
+fetch(`data/parceiros.json?v=${DATA_V}`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>renderParceiros(j.parceiros||PARC_FALLBACK,j.apoio)).catch(()=>renderParceiros(PARC_FALLBACK,APOIO_TXT));
 
 /* ===== Carimbos ===== */
 const CAR=[['PONTO DE CULTURA · ATIBAIA SP ·','PONTO','var(--red)',-8],['UTILIDADE PÚBLICA · LEI 15.987/2015 ·','U.P.','var(--blue)',6],['PRÊMIO INEZITA BARROSO ·','2023','var(--green)',-4],['PROAC · ALDIR BLANC · PNCV ·','EDITAIS','var(--acc)',9]];
