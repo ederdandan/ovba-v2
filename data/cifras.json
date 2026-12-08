@@ -1,263 +1,270 @@
 {
-  "publicas": [
-    {
-      "titulo": "Tristeza do Jeca",
-      "autor": "Angelino de Oliveira",
-      "pdf": "assets/cifras/15-repertorio-d.pdf#page=3",
-      "paginas": [
-        "assets/cifras-img/tristeza-do-jeca-p1.jpg"
-      ]
-    },
-    {
-      "titulo": "Chalana",
-      "autor": "Mário Zan e Arlindo Pinto",
-      "pdf": "assets/cifras/chalana.pdf",
-      "paginas": [
-        "assets/cifras-img/chalana-p1.jpg",
-        "assets/cifras-img/chalana-p2.jpg"
-      ]
-    },
-    {
-      "titulo": "Romaria",
-      "autor": "Renato Teixeira",
-      "pdf": "assets/cifras/romaria.pdf",
-      "paginas": [
-        "assets/cifras-img/romaria-p1.jpg",
-        "assets/cifras-img/romaria-p2.jpg",
-        "assets/cifras-img/romaria-p3.jpg"
-      ]
-    },
-    {
-      "titulo": "Cuitelinho",
-      "autor": "folclore, rec. Paulo Vanzolini",
-      "pdf": "assets/cifras/cuitelinho.pdf",
-      "paginas": [
-        "assets/cifras-img/cuitelinho-p1.jpg",
-        "assets/cifras-img/cuitelinho-p2.jpg",
-        "assets/cifras-img/cuitelinho-p3.jpg"
-      ]
-    },
-    {
-      "titulo": "Pagode em Brasília",
-      "autor": "Teddy Vieira e Lourival dos Santos",
-      "pdf": "assets/cifras/pagode-em-brasilia.pdf",
-      "paginas": [
-        "assets/cifras-img/pagode-em-brasilia-p1.jpg",
-        "assets/cifras-img/pagode-em-brasilia-p2.jpg",
-        "assets/cifras-img/pagode-em-brasilia-p3.jpg"
-      ]
-    },
-    {
-      "titulo": "Rio de Lágrimas",
-      "autor": "Tião Carreiro, Piraci e Lourival dos Santos",
-      "pdf": "assets/cifras/rio-de-lagrimas.pdf",
-      "paginas": [
-        "assets/cifras-img/rio-de-lagrimas-p1.jpg",
-        "assets/cifras-img/rio-de-lagrimas-p2.jpg"
-      ]
-    },
-    {
-      "titulo": "Tocando em Frente",
-      "autor": "Almir Sater e Renato Teixeira",
-      "pdf": "assets/cifras/tocando-em-frente.pdf",
-      "paginas": [
-        "assets/cifras-img/tocando-em-frente-p1.jpg",
-        "assets/cifras-img/tocando-em-frente-p2.jpg",
-        "assets/cifras-img/tocando-em-frente-p3.jpg"
-      ]
-    }
-  ],
-  "restritas": [
-    {
-      "titulo": "Asa Branca",
-      "autor": "",
-      "pdf": "assets/cifras/asa-branca.pdf",
-      "paginas": [
-        "assets/cifras-img/asa-branca-p1.jpg"
-      ]
-    },
-    {
-      "titulo": "Menino da Porteira",
-      "autor": "",
-      "pdf": "assets/cifras/menino-da-porteira.pdf",
-      "paginas": [
-        "assets/cifras-img/menino-da-porteira-p1.jpg",
-        "assets/cifras-img/menino-da-porteira-p2.jpg"
-      ]
-    },
-    {
-      "titulo": "Chico Mineiro",
-      "autor": "",
-      "pdf": "assets/cifras/chico-mineiro.pdf",
-      "paginas": [
-        "assets/cifras-img/chico-mineiro-p1.jpg",
-        "assets/cifras-img/chico-mineiro-p2.jpg"
-      ]
-    },
-    {
-      "titulo": "Saudade de Minha Terra",
-      "autor": "",
-      "pdf": "assets/cifras/saudade-de-minha-terra.pdf",
-      "paginas": [
-        "assets/cifras-img/saudade-de-minha-terra-p1.jpg",
-        "assets/cifras-img/saudade-de-minha-terra-p2.jpg",
-        "assets/cifras-img/saudade-de-minha-terra-p3.jpg"
-      ]
-    },
-    {
-      "titulo": "Disparada",
-      "autor": "",
-      "pdf": "assets/cifras/disparada.pdf",
-      "paginas": [
-        "assets/cifras-img/disparada-p1.jpg",
-        "assets/cifras-img/disparada-p2.jpg",
-        "assets/cifras-img/disparada-p3.jpg"
-      ]
-    },
-    {
-      "titulo": "Hey Jude",
-      "autor": "",
-      "pdf": "assets/cifras/hey-jude.pdf",
-      "paginas": [
-        "assets/cifras-img/hey-jude-p1.jpg",
-        "assets/cifras-img/hey-jude-p2.jpg",
-        "assets/cifras-img/hey-jude-p3.jpg"
-      ]
-    },
-    {
-      "titulo": "Twist and Shout",
-      "autor": "",
-      "pdf": "assets/cifras/twist-and-shout.pdf",
-      "paginas": [
-        "assets/cifras-img/twist-and-shout-p1.jpg",
-        "assets/cifras-img/twist-and-shout-p2.jpg",
-        "assets/cifras-img/twist-and-shout-p3.jpg"
-      ]
-    },
-    {
-      "titulo": "Boate Azul",
-      "autor": "",
-      "pdf": "assets/cifras/boate-azul.pdf",
-      "paginas": [
-        "assets/cifras-img/boate-azul-p1.jpg",
-        "assets/cifras-img/boate-azul-p2.jpg",
-        "assets/cifras-img/boate-azul-p3.jpg"
-      ]
-    },
-    {
-      "titulo": "Anunciação",
-      "autor": "",
-      "pdf": "assets/cifras/anunciacao.pdf",
-      "paginas": [
-        "assets/cifras-img/anunciacao-p1.jpg",
-        "assets/cifras-img/anunciacao-p2.jpg",
-        "assets/cifras-img/anunciacao-p3.jpg"
-      ]
-    },
-    {
-      "titulo": "Índia",
-      "autor": "",
-      "pdf": "assets/cifras/india.pdf",
-      "paginas": [
-        "assets/cifras-img/india-p1.jpg",
-        "assets/cifras-img/india-p2.jpg",
-        "assets/cifras-img/india-p3.jpg"
-      ]
-    },
-    {
-      "titulo": "Eu só quero um xodó",
-      "autor": "",
-      "pdf": "assets/cifras/eu-so-quero-um-xodo.pdf",
-      "paginas": [
-        "assets/cifras-img/eu-so-quero-um-xodo-p1.jpg"
-      ]
-    },
-    {
-      "titulo": "Estrada da Vida",
-      "autor": "",
-      "pdf": "assets/cifras/estrada-da-vida.pdf",
-      "paginas": [
-        "assets/cifras-img/estrada-da-vida-p1.jpg",
-        "assets/cifras-img/estrada-da-vida-p2.jpg"
-      ]
-    },
-    {
-      "titulo": "Trem do Pantanal",
-      "autor": "",
-      "pdf": "assets/cifras/trem-do-pantanal.pdf",
-      "paginas": [
-        "assets/cifras-img/trem-do-pantanal-p1.jpg",
-        "assets/cifras-img/trem-do-pantanal-p2.jpg",
-        "assets/cifras-img/trem-do-pantanal-p3.jpg"
-      ]
-    },
-    {
-      "titulo": "Saudade de Matão",
-      "autor": "",
-      "pdf": "assets/cifras/saudade-de-matao.pdf",
-      "paginas": [
-        "assets/cifras-img/saudade-de-matao-p1.jpg",
-        "assets/cifras-img/saudade-de-matao-p2.jpg"
-      ]
-    },
-    {
-      "titulo": "Planeta Água",
-      "autor": "",
-      "pdf": "assets/cifras/planeta-agua.pdf",
-      "paginas": [
-        "assets/cifras-img/planeta-agua-p1.jpg",
-        "assets/cifras-img/planeta-agua-p2.jpg",
-        "assets/cifras-img/planeta-agua-p3.jpg"
-      ]
-    },
-    {
-      "titulo": "Sobradinho",
-      "autor": "",
-      "pdf": "assets/cifras/sobradinho.pdf",
-      "paginas": [
-        "assets/cifras-img/sobradinho-p1.jpg",
-        "assets/cifras-img/sobradinho-p2.jpg",
-        "assets/cifras-img/sobradinho-p3.jpg"
-      ]
-    },
-    {
-      "titulo": "Majestade o Sabiá",
-      "autor": "",
-      "pdf": "assets/cifras/majestade-o-sabia.pdf",
-      "paginas": [
-        "assets/cifras-img/majestade-o-sabia-p1.jpg",
-        "assets/cifras-img/majestade-o-sabia-p2.jpg"
-      ]
-    },
-    {
-      "titulo": "Amor Distante",
-      "autor": "",
-      "pdf": "assets/cifras/amor-distante.pdf",
-      "paginas": [
-        "assets/cifras-img/amor-distante-p1.jpg",
-        "assets/cifras-img/amor-distante-p2.jpg"
-      ]
-    },
-    {
-      "titulo": "Encontros & Despedidas",
-      "autor": "",
-      "pdf": "assets/cifras/encontros-e-despedidas.pdf",
-      "paginas": [
-        "assets/cifras-img/encontros-e-despedidas-p1.jpg",
-        "assets/cifras-img/encontros-e-despedidas-p2.jpg",
-        "assets/cifras-img/encontros-e-despedidas-p3.jpg"
-      ]
-    },
-    {
-      "titulo": "A Barata Diz Que Tem",
-      "autor": "",
-      "pdf": "assets/cifras/a-barata-diz-que-tem.pdf",
-      "paginas": [
-        "assets/cifras-img/a-barata-diz-que-tem-p1.jpg",
-        "assets/cifras-img/a-barata-diz-que-tem-p2.jpg",
-        "assets/cifras-img/a-barata-diz-que-tem-p3.jpg",
-        "assets/cifras-img/a-barata-diz-que-tem-p4.jpg"
-      ]
-    }
-  ]
+ "publicas": [
+  {
+   "titulo": "Tristeza do Jeca",
+   "autor": "Angelino de Oliveira",
+   "pdf": "assets/cifras/15-repertorio-d.pdf#page=3",
+   "paginas": [
+    "assets/cifras-img/tristeza-do-jeca-p1.jpg"
+   ],
+   "texto": "Angelino de Oliveira\nCururu Transcrição: Zeca Collares 2020\n\n\n     D     G              D          A           D\nNestes versos tão singelos minha bela meu amor\n         G            D            A             D\nPra você quero contar o meu sofrer e a minha dor\n   G                  D                             A\nEu sou como um sabiá que quando canta é só tristeza\n                            D\nDesde o galho onde ele está"
+  },
+  {
+   "titulo": "Chalana",
+   "autor": "Mário Zan e Arlindo Pinto",
+   "pdf": "assets/cifras/chalana.pdf",
+   "paginas": [
+    "assets/cifras-img/chalana-p1.jpg",
+    "assets/cifras-img/chalana-p2.jpg"
+   ],
+   "texto": "Ritmo: GUARÂNIA\n\nInício : Solo\n\n\n      E                               B7          E\nLá vai uma chalana , bem longe se vai\n                                                   B7\nNavegando no remanso , do rio Paraguai\n\n\n     A\nOh! Chalana sem querer\n     E\nTu aumentas minha dor BIS\n     B7\nNessas águas tão serenas\n                          E\nVai levando meu amor\n\n     E                                                     B7\nE assim ela se foi , Nem de mim se despediu\n     A                                    B7            E\nA chalana vai sumindo , Na curva lá do rio\n                                       C#m                      F#m\nE se ela vai magoada , Eu bem sei que tem razão\n     B7                                            E   E7*\nFui ingrato, eu feri o seu pobre coração\n\n\n*E e E7 no mesmo compasso. 2 últimos ataques do compasso em E7\n\nA\nOh! Chalana sem querer\nE\nTu aumentas minha dor BIS\nB7\nNessas águas tão serenas\n                     E\nVai levando meu amor\n\n\nE                                                     B7\nE assim ela se foi , Nem de mim se despediu\nA                                    B7            E\nA chalana vai sumindo , Na curva lá do rio\n                                  C#m                      F#m\nE se ela vai magoada , Eu bem sei que tem razão\nB7                                            E   E7*\nFui ingrato, eu feri o seu pobre coração\n\nA                       E                          B7\nOh! Chalana sem querer, Tu aumentas minha dor Nessas águas tão serenas\n\n                 E\nVai levando meu amor\n\nA E B7 ( RALENTAR até o fim)\nOh! Chalana sem querer , Tu aumentas minha dor Nessas águas tão serenas\n\n                 E       E↓RA\nVai levando meu amor\n\n\n*E e E7 no mesmo compasso. 2 últimos ataques do compasso em E7"
+  },
+  {
+   "titulo": "Romaria",
+   "autor": "Renato Teixeira",
+   "pdf": "assets/cifras/romaria.pdf",
+   "paginas": [
+    "assets/cifras-img/romaria-p1.jpg",
+    "assets/cifras-img/romaria-p2.jpg",
+    "assets/cifras-img/romaria-p3.jpg"
+   ],
+   "texto": "Tom: E\n\nIntrodução\nSolo: Ave Maria\nHarmonia: |E|A|E|A|E|A|E|A|\n\nE                                    A       E                                          A\nÉ de sonho e de pó, o destino de um só\n  E                  G#↓f C#m↓                G#\nFeito eu perdido em pensamento, sobre o meu cavalo Dedilhado\nC#m                            F#                    C#m                 F#\nÉ de laço e de nó, de gibeira o jiló,\n               A          G#                         C#m               C#7\nDessa vida, cumprida a sol\n\n                          A                                    B7                                 E   G#↓ C#m↓\n||:Sou caipira , pira pora nossa, Senhora de Aparecida\n         A                                                  B7                                    E     E7\nIlumina a mina escura e funda, o trem da minha vida:||\n\n|A|E|A|\n\nE                               A                E                               A\nO meu pai foi peão, minha mãe solidão\n E               G#↓f      C#m↓                G#\nMeus irmãos perderam-se na vida, em busca de aventuras Dedilhado\nC#m                           F#            C#m                F#\nDescasei e joguei, investi, desisti\n             A                      G#                C#m                C#7\nSe há sorte, eu não sei, nunca vi\n\n                          A                                    B7                                 E   G#↓ C#m↓\n||:Sou caipira , pira pora nossa, Senhora de Aparecida\n         A                                                  B7                                    E     E7\nIlumina a mina escura e funda, o trem da minha vida:||\n\nHarmonia: |A|E|A|E|A|E|A|\n\n\nE                             A                  E                                  A\nMe disseram porém, que eu viesse aqui\n E               G#↓f C#m↓               G#\nPrá pedir em romaria e prece, paz nos desaventos\nDedilhado\nC#m                                   F#                   C#m                 F#\nComo eu não sei rezar, só queria mostrar\n    A↓        G#↓          C#m↓\nMeu olhar, meu olhar, meu olhar\n\n                          A                                    B7                                      E    G#↓ C#m↓\n||:Sou caipira , pira pora nossa, Senhora de Aparecida\n         A                                                  B7                                         E       E7\nIlumina a mina escura e funda, o trem da minha vida:||\n\n                   A                                   B7↓                                        E↓       G#↓ C#m↓\nSou caipira , pira pora nossa, Senhora de Aparecida"
+  },
+  {
+   "titulo": "Cuitelinho",
+   "autor": "folclore, rec. Paulo Vanzolini",
+   "pdf": "assets/cifras/cuitelinho.pdf",
+   "paginas": [
+    "assets/cifras-img/cuitelinho-p1.jpg",
+    "assets/cifras-img/cuitelinho-p2.jpg",
+    "assets/cifras-img/cuitelinho-p3.jpg"
+   ],
+   "texto": "Tom: E\n\n                         | E | % | B7 | % | A | % | E | % | A | % | G#m\nIntrodução:\n                         | % | F#m | B7 | E | % |\n\n                                              B7\nCheguei na beira do porto onde as onda se espaia\n    E                                       B7\nAs garça dá meia volta e senta na beira da praia\n                                            E\nE o cuitelinho não gosta que o botão de rosa caia, ai, ai, ai\n\n\n| E | % | B7 | % | A | % | E | % | A | % | G#m | % | F#m\n| B7 | E | % |\n\n                                                  B7\nAi quando eu vim da minha terra despedi da parentaia\n       E                                       B7\nEu entrei no Mato Grosso dei em terras paraguaia\n                                      E\nLá tinha revolução enfrentei fortes bataia, ai, ai, ai\n\n\n| E | % | B7 | % | A | % | E | % | A | % | G#m | % | F#m\n| B7 | E | % |\n\n                                 B7\nA tua saudade corta feito aço de navaia\n       E                               B7\nO coração fica aflito bate uma, a outra faia\n                                          E\nOs óio se enche d'água até a vista se atrapaia, ai, ai, ai\n\n\n| E | % | B7 | % | A | % | E | % | A | % | G#m | % | F#m\n| B7 | E | % |\n\n                                           B7\nVou pegar seu retratinho e colocar numa medaia\nE B7 Harmonia\nNão\nCom seu vestidinho branco e um laço de cambraia toca\n\n                                           E\nPendurar junto ao peito, onde o coração trabaia, ai, ai\n\n\n| E | % | B7 | % | A | % | E | % | A | % | G#m | % | F#m\n| B7 | E | % | % ||"
+  },
+  {
+   "titulo": "Pagode em Brasília",
+   "autor": "Teddy Vieira e Lourival dos Santos",
+   "pdf": "assets/cifras/pagode-em-brasilia.pdf",
+   "paginas": [
+    "assets/cifras-img/pagode-em-brasilia-p1.jpg",
+    "assets/cifras-img/pagode-em-brasilia-p2.jpg",
+    "assets/cifras-img/pagode-em-brasilia-p3.jpg"
+   ],
+   "texto": "Tom: E\n\nIntrodução: Solo / | B7 | E | B7 |\n\nE                                                B7\nQuem tem mulher que namora, quem tem burro empacador\n                                               E\nQuem tem a roça no mato, me chame que jeito eu dou\n                   E7                  A E7 A↓ A#↓\nEu tiro a roça do mato, sua lavoura melhora\n     B                                 E\nE o burro empacador, eu corto ele na espora\n                  B7\nE a mulher namoradeira\n                               E B7 E↓\nEu passo o couro e mando embora\n\nSolo 1 / | B7 | E | B7 |\n\nE                                          B7\nTem prisioneiro inocente, no fundo de uma prisão\n                                                 E\nTem muita sogra encrenqueira, e tem violeiro embrulhão\n                  E7                   A   E7 A↓ A#↓\nPro prisioneiro inocente, eu arranjo advogado\n     B                                  E\nE a sogra encrenqueira, eu dou de laço dobrado\n             B7                                E   B7 E↓\nVioleiro embrulhão, com meus versos estão quebrados\n\nSolo 2 / | B7 | E | B7 |\n\nE                                      B7\nBahia deu Rui Barbosa, Rio Grande deu Getúlio\n\n\n                                                E\nEm Minas deu Juscelino, de São Paulo eu me orgulho\n                  E7\nBaiano não nasce burro,\n                      A     E7 A↓ A#↓\nGaúcho é o rei das cochilhas\n    B                                            E\nPaulista ninguém contesta, é um brasileiro que brilha\n                    B7                      E     B7 E↓\nQuero ver cabra de peito pra fazer outra Brasília\n\nSolo 3 / | B7 | E | B7 |\n\nE                                           B7\nNo estado de Goiás, meu pagode está mandando\n                                            E\nO bazar do Vardomiro, em Brasília, é o soberano\n                E7                    A     E7 A↓                                             A#↓\nNo repique da viola, balancei o chão goiano\n    B                                     E\nVou fazer a retirada e despedir dos paulistanos\n                            B7\nAdeus que eu já vou-me embora\n                       E     B7 E↓\nQue Goiás tá me chamando\n\nSolo 1 / 2 /3 | B7 | E | B7 | E | B7 | E↓ | B7 | E | B7 | E↓ | B7↓ | E↓ |\nSolo: B7 E (harmônico)"
+  },
+  {
+   "titulo": "Rio de Lágrimas",
+   "autor": "Tião Carreiro, Piraci e Lourival dos Santos",
+   "pdf": "assets/cifras/rio-de-lagrimas.pdf",
+   "paginas": [
+    "assets/cifras-img/rio-de-lagrimas-p1.jpg",
+    "assets/cifras-img/rio-de-lagrimas-p2.jpg"
+   ],
+   "texto": "Ritmo: RECORTADO\n\n\n                       E   B7           E           B7                 E\nREFRÃO O rio de Piracicaba , vai jogar água pra fora\n    (BIS)              E           B7       E             B7                          E\n\nQuando chegar a água , dos olhos de alguém que chora\n\n\n   E                         B7                           C#m\nLá no bairro onde eu moro, só existe uma nascente\n                                 F#m          B7                 E\nA nascente é dos meus olhos, já formou água corrente\n       E7                 A                         E\nPertinho da minha casa, já virou uma lagoa\n                                   B7                             E\nCom lágrimas dos meus olhos,por causa de uma pessoa\n\n\n                       E   B7             E          B7                   E\nREFRÃO O rio de Piracicaba , vai jogar água pra fora\n       (BIS)          E              B7      E\n                                                            B7                        E\nQuando chegar a água , dos olhos de alguém que chora\n\n\n  E                         B7                       C#m\nEu quero apanhar uma rosa,minha mão já não alcança\n                    F#m       B7           E\nEu choro desesperado,igualzinho uma criança\n      E7                          A                        E\nDuvido alguém quem não chore,pela dor de uma saudade\n                           B7                      E\nQuero ver quem não chora,quando ama de verdade\n\n\n     E\n          B7         E           B7                  E\nO rio de Piracicaba , vai jogar água pra fora\n  E           B7        E\n                                      B7                     E\nQuando chegar a água , dos olhos de alguém que chora\n\n  E\n       B7            E           B7                  E\nO rio de Piracicaba , vai jogar água pra fora\n  E           B7        E\n                                      B7                     E\nE↓ B7↓ E↓\nQuando chegar a água , dos olhos de alguém que chora"
+  },
+  {
+   "titulo": "Tocando em Frente",
+   "autor": "Almir Sater e Renato Teixeira",
+   "pdf": "assets/cifras/tocando-em-frente.pdf",
+   "paginas": [
+    "assets/cifras-img/tocando-em-frente-p1.jpg",
+    "assets/cifras-img/tocando-em-frente-p2.jpg",
+    "assets/cifras-img/tocando-em-frente-p3.jpg"
+   ],
+   "texto": "Tom: B\n\n↓Entra harmonia\n                                E\nAndo devagar, porque já tive pressa\n            C#m                     B\nE levo esse sorriso, porque eu já chorei demais\n F#                                         E\nHoje me sinto mais forte, mais feliz, quem sabe\n           C#m                   B               F# F#↓ F↓\nsó levo a certeza de que muito pouco eu sei, eu nada sei\n\n E             C#m                E\nConhecer as manhas e as manhãs\n              C#m             B\nO sabor das massas e das maçãs\nE              C#m             E\nÉ preciso o amor pra poder pulsar\n           C#m           E\nÉ preciso paz pra poder sorrir\nB B↓ (A#m7↓ G#m↓ F#↓ só solo)\nÉ preciso a chuva para florir\n\n\n F#                                E\nPenso que cumprir a vida seja simplesmente\n                C#m                      B\nCompreender a marcha, e ir tocando em frente\n F#                                  E\nComo um velho boiadeiro levando a boiada\n         C#m                          B              F#       F#↓ F↓\nEu vou tocando os dias pela longa estrada eu vou, estrada eu sou\n\n E             C#m                E\nConhecer as manhas e as manhãs\n              C#m             B\nO sabor das massas e das maçãs\nE              C#m             E\nÉ preciso o amor pra poder pulsar\n           C#m           E\nÉ preciso paz pra poder sorrir\nB B↓ (A#m7↓ G#m↓ F#↓ só solo)\nÉ preciso a chuva para florir\n\n F#                                     E\nTodo mundo ama um dia todo mundo chora\n          C#m                         E\nUm dia a gente chega, no outro vai embora Harmonia\nNão\n F#                              E\nCada um de nós compõe a sua história Toca\n                   C#m                B            F# F#↓ F↓\nCada ser em si, carrega o dom de ser capaz, e ser feliz\n\n E             C#m                E\nConhecer as manhas e as manhãs\n              C#m             B\nO sabor das massas e das maçãs\nE              C#m             E\nÉ preciso o amor pra poder pulsar\n           C#m           E\nÉ preciso paz pra poder sorrir\nB B↓ (A#m7↓ G#m↓ F#↓ só solo)\nÉ preciso a chuva para florir\n\n                                E\nAndo devagar, porque já tive pressa\n            C#m                     B\nE levo esse sorriso, porque eu já chorei demais\n F#                                E\nCada um de nós compõe a sua história\n             C#m                    B↓          F#↓\nCada ser em si, carrega o dom de ser capaz, e ser feliz"
+  }
+ ],
+ "restritas": [
+  {
+   "titulo": "Asa Branca",
+   "autor": "",
+   "pdf": "assets/cifras/asa-branca.pdf",
+   "paginas": [
+    "assets/cifras-img/asa-branca-p1.jpg"
+   ]
+  },
+  {
+   "titulo": "Menino da Porteira",
+   "autor": "",
+   "pdf": "assets/cifras/menino-da-porteira.pdf",
+   "paginas": [
+    "assets/cifras-img/menino-da-porteira-p1.jpg",
+    "assets/cifras-img/menino-da-porteira-p2.jpg"
+   ]
+  },
+  {
+   "titulo": "Chico Mineiro",
+   "autor": "",
+   "pdf": "assets/cifras/chico-mineiro.pdf",
+   "paginas": [
+    "assets/cifras-img/chico-mineiro-p1.jpg",
+    "assets/cifras-img/chico-mineiro-p2.jpg"
+   ]
+  },
+  {
+   "titulo": "Saudade de Minha Terra",
+   "autor": "",
+   "pdf": "assets/cifras/saudade-de-minha-terra.pdf",
+   "paginas": [
+    "assets/cifras-img/saudade-de-minha-terra-p1.jpg",
+    "assets/cifras-img/saudade-de-minha-terra-p2.jpg",
+    "assets/cifras-img/saudade-de-minha-terra-p3.jpg"
+   ]
+  },
+  {
+   "titulo": "Disparada",
+   "autor": "",
+   "pdf": "assets/cifras/disparada.pdf",
+   "paginas": [
+    "assets/cifras-img/disparada-p1.jpg",
+    "assets/cifras-img/disparada-p2.jpg",
+    "assets/cifras-img/disparada-p3.jpg"
+   ]
+  },
+  {
+   "titulo": "Hey Jude",
+   "autor": "",
+   "pdf": "assets/cifras/hey-jude.pdf",
+   "paginas": [
+    "assets/cifras-img/hey-jude-p1.jpg",
+    "assets/cifras-img/hey-jude-p2.jpg",
+    "assets/cifras-img/hey-jude-p3.jpg"
+   ]
+  },
+  {
+   "titulo": "Twist and Shout",
+   "autor": "",
+   "pdf": "assets/cifras/twist-and-shout.pdf",
+   "paginas": [
+    "assets/cifras-img/twist-and-shout-p1.jpg",
+    "assets/cifras-img/twist-and-shout-p2.jpg",
+    "assets/cifras-img/twist-and-shout-p3.jpg"
+   ]
+  },
+  {
+   "titulo": "Boate Azul",
+   "autor": "",
+   "pdf": "assets/cifras/boate-azul.pdf",
+   "paginas": [
+    "assets/cifras-img/boate-azul-p1.jpg",
+    "assets/cifras-img/boate-azul-p2.jpg",
+    "assets/cifras-img/boate-azul-p3.jpg"
+   ]
+  },
+  {
+   "titulo": "Anunciação",
+   "autor": "",
+   "pdf": "assets/cifras/anunciacao.pdf",
+   "paginas": [
+    "assets/cifras-img/anunciacao-p1.jpg",
+    "assets/cifras-img/anunciacao-p2.jpg",
+    "assets/cifras-img/anunciacao-p3.jpg"
+   ]
+  },
+  {
+   "titulo": "Índia",
+   "autor": "",
+   "pdf": "assets/cifras/india.pdf",
+   "paginas": [
+    "assets/cifras-img/india-p1.jpg",
+    "assets/cifras-img/india-p2.jpg",
+    "assets/cifras-img/india-p3.jpg"
+   ]
+  },
+  {
+   "titulo": "Eu só quero um xodó",
+   "autor": "",
+   "pdf": "assets/cifras/eu-so-quero-um-xodo.pdf",
+   "paginas": [
+    "assets/cifras-img/eu-so-quero-um-xodo-p1.jpg"
+   ]
+  },
+  {
+   "titulo": "Estrada da Vida",
+   "autor": "",
+   "pdf": "assets/cifras/estrada-da-vida.pdf",
+   "paginas": [
+    "assets/cifras-img/estrada-da-vida-p1.jpg",
+    "assets/cifras-img/estrada-da-vida-p2.jpg"
+   ]
+  },
+  {
+   "titulo": "Trem do Pantanal",
+   "autor": "",
+   "pdf": "assets/cifras/trem-do-pantanal.pdf",
+   "paginas": [
+    "assets/cifras-img/trem-do-pantanal-p1.jpg",
+    "assets/cifras-img/trem-do-pantanal-p2.jpg",
+    "assets/cifras-img/trem-do-pantanal-p3.jpg"
+   ]
+  },
+  {
+   "titulo": "Saudade de Matão",
+   "autor": "",
+   "pdf": "assets/cifras/saudade-de-matao.pdf",
+   "paginas": [
+    "assets/cifras-img/saudade-de-matao-p1.jpg",
+    "assets/cifras-img/saudade-de-matao-p2.jpg"
+   ]
+  },
+  {
+   "titulo": "Planeta Água",
+   "autor": "",
+   "pdf": "assets/cifras/planeta-agua.pdf",
+   "paginas": [
+    "assets/cifras-img/planeta-agua-p1.jpg",
+    "assets/cifras-img/planeta-agua-p2.jpg",
+    "assets/cifras-img/planeta-agua-p3.jpg"
+   ]
+  },
+  {
+   "titulo": "Sobradinho",
+   "autor": "",
+   "pdf": "assets/cifras/sobradinho.pdf",
+   "paginas": [
+    "assets/cifras-img/sobradinho-p1.jpg",
+    "assets/cifras-img/sobradinho-p2.jpg",
+    "assets/cifras-img/sobradinho-p3.jpg"
+   ]
+  },
+  {
+   "titulo": "Majestade o Sabiá",
+   "autor": "",
+   "pdf": "assets/cifras/majestade-o-sabia.pdf",
+   "paginas": [
+    "assets/cifras-img/majestade-o-sabia-p1.jpg",
+    "assets/cifras-img/majestade-o-sabia-p2.jpg"
+   ]
+  },
+  {
+   "titulo": "Amor Distante",
+   "autor": "",
+   "pdf": "assets/cifras/amor-distante.pdf",
+   "paginas": [
+    "assets/cifras-img/amor-distante-p1.jpg",
+    "assets/cifras-img/amor-distante-p2.jpg"
+   ]
+  },
+  {
+   "titulo": "Encontros & Despedidas",
+   "autor": "",
+   "pdf": "assets/cifras/encontros-e-despedidas.pdf",
+   "paginas": [
+    "assets/cifras-img/encontros-e-despedidas-p1.jpg",
+    "assets/cifras-img/encontros-e-despedidas-p2.jpg",
+    "assets/cifras-img/encontros-e-despedidas-p3.jpg"
+   ]
+  },
+  {
+   "titulo": "A Barata Diz Que Tem",
+   "autor": "",
+   "pdf": "assets/cifras/a-barata-diz-que-tem.pdf",
+   "paginas": [
+    "assets/cifras-img/a-barata-diz-que-tem-p1.jpg",
+    "assets/cifras-img/a-barata-diz-que-tem-p2.jpg",
+    "assets/cifras-img/a-barata-diz-que-tem-p3.jpg",
+    "assets/cifras-img/a-barata-diz-que-tem-p4.jpg"
+   ]
+  }
+ ]
 }

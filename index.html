@@ -100,12 +100,15 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}
         <button id="fontPlus" aria-label="Aumentar a letra">A+</button>
         <button id="fontReset">padr&atilde;o</button>
       </div>
+      <h3 style="margin-top:28px">Área dos músicos</h3>
+      <p><button type="button" id="openMusicos" class="cta-hand" style="background:none;cursor:pointer">Entrar na área dos músicos &rarr;</button></p>
+      <p class="note">Cifras do repertório completo, só para os músicos da orquestra.</p>
       <h3 style="margin-top:28px">Fale com a gente</h3>
       <p><a data-wa="geral" href="#">WhatsApp (11) 98181-4474</a><br>
       <a href="https://www.instagram.com/ovba.atibaia" target="_blank" rel="noopener">Instagram @ovba.atibaia</a><br>
       <a href="https://www.youtube.com/@ovba.atibaia" target="_blank" rel="noopener">YouTube @ovba.atibaia</a><br>
       <a href="https://www.facebook.com/ovba.atibaia" target="_blank" rel="noopener">Facebook @ovba.atibaia</a></p>
-      <p class="versao">Vers&atilde;o 2.2 &middot; publicada em 08/12/2026</p>
+      <p class="versao">Vers&atilde;o 2.3 &middot; publicada em 08/12/2026</p>
     </div>
   </div>
 </div>
@@ -242,20 +245,6 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}
       <div class="lado" id="lado"></div>
       <p style="margin-top:18px"><a class="cta-hand" href="https://www.youtube.com/watch_videos?video_ids=T60h0uPkyj8,Rv6NHtDzlb8,TvY7ljKq22U,aup_ZeTHtcI,sANzim7D_oI,lpGGNA6_920,ywtftEOzSME,SWtjTkixv5M" id="listenAll" data-yt-playlist="T60h0uPkyj8,Rv6NHtDzlb8,TvY7ljKq22U,aup_ZeTHtcI,sANzim7D_oI,lpGGNA6_920,ywtftEOzSME,SWtjTkixv5M">ouvir todas no YouTube &rarr;</a></p>
       <p class="note" style="margin-top:8px">A pr&eacute;via de 30s &eacute; uma vers&atilde;o de refer&ecirc;ncia do artista original (Apple Music), n&atilde;o uma grava&ccedil;&atilde;o da OVBA &mdash; a OVBA toca essas m&uacute;sicas ao vivo no &ldquo;&Agrave; Nossa Moda&rdquo;.</p>
-      <div class="musicos" id="musicos">
-        <h3>Área dos músicos</h3>
-        <p class="note">Cifras do repertório completo, só para os músicos da orquestra.</p>
-        <form id="loginForm">
-          <label>Usuário <input type="text" id="loginUser" autocomplete="username" placeholder="Admin"></label>
-          <label>Senha <input type="password" id="loginPass" autocomplete="current-password" placeholder="Senha do ano"></label>
-          <button type="submit">Entrar</button>
-          <p class="login-erro" id="loginErro" hidden>Usuário ou senha incorretos.</p>
-        </form>
-        <div id="areaLogada" hidden>
-          <p class="note">Você está na área dos músicos. <button type="button" id="logoutBtn" class="sair">Sair</button></p>
-          <ol id="listaRestrita" class="lista-cifras"></ol>
-        </div>
-      </div>
     </div>
   </div>
   <div class="filme" aria-label="Vídeos no YouTube"><div class="quadros" id="quadros"></div></div>
@@ -474,6 +463,10 @@ dialog::backdrop{background:rgba(10,5,2,.65)}
 body.listening{padding-bottom:170px}
 body.listening .selo{display:none}
 #cifraModal{max-width:min(860px,94vw)}
+#musicosModal{max-width:min(860px,94vw)}
+#musicosModal .musicos{margin-top:0;border:0;padding:0}
+.cifra-texto{white-space:pre-wrap;font:400 15px/1.6 ui-monospace,Menlo,Consolas,'Liberation Mono',monospace;background:#fff;color:#1a1a1a;padding:18px;margin:0;max-height:62vh;overflow:auto}
+.cifra-texto b{color:var(--red,#a00)}
 .cifra-wrap{max-height:68vh;overflow:auto;background:#fff;margin-top:6px}
 .cifra-wrap img{display:block;width:100%;height:auto}
 .musicos{margin-top:28px;padding:22px;border:2px dashed var(--acc);border-radius:10px}
@@ -531,6 +524,25 @@ body.listening .selo{display:none}
     <h3 id="cifraTitle">Cifra</h3>
     <div class="cifra-wrap" id="cifraPages"></div>
     <div class="row"><button type="button" id="cifraClose">fechar</button></div>
+  </div>
+</dialog>
+<dialog id="musicosModal" aria-labelledby="musicosTitle">
+  <div class="dlg">
+    <div class="musicos" id="musicos">
+      <h3 id="musicosTitle">Área dos músicos</h3>
+      <p class="note">Cifras do repertório completo, só para os músicos da orquestra.</p>
+      <form id="loginForm">
+        <label>Usuário <input type="text" id="loginUser" autocomplete="username" placeholder="Admin"></label>
+        <label>Senha <input type="password" id="loginPass" autocomplete="current-password" placeholder="Senha do ano"></label>
+        <button type="submit">Entrar</button>
+        <p class="login-erro" id="loginErro" hidden>Usuário ou senha incorretos.</p>
+      </form>
+      <div id="areaLogada" hidden>
+        <p class="note">Você está na área dos músicos. <button type="button" id="logoutBtn" class="sair">Sair</button></p>
+        <ol id="listaRestrita" class="lista-cifras"></ol>
+      </div>
+      <div class="row"><button type="button" id="musicosClose">fechar</button></div>
+    </div>
   </div>
 </dialog>
 <div id="audioBar" hidden>
@@ -681,13 +693,15 @@ $('#lado').addEventListener('click',e=>{const b=e.target.closest('.play');if(!b)
    que lê o RSS público do YouTube e grava data/videos.json. Sem chave de API. */
 const VIDEOS_FALLBACK=[{id:'2qXk-Lxwx4s',t:'A Barata Diz que Tem | Violerim | Projeto Culturando OVBA',d:'2026-07-01'},{id:'GOCaVJFZgdM',t:'Peixe Vivo | Violerim | Projeto Culturando OVBA',d:'2026-07-01'},{id:'cWKjmMRLLlE',t:'Andorinha Preta | Violerim | Projeto Culturando OVBA',d:'2026-06-30'},{id:'33-WmsDl0rs',t:'Estória da Coca (Abóbora) | Violerim | Projeto Culturando OVBA',d:'2026-06-30'}];
 const renderVideos=VIDEOS=>{window.__latest=VIDEOS;$('#quadros').innerHTML=VIDEOS.map(v=>{const u='https://www.youtube.com/watch?v='+encodeURIComponent(v.id);const bg=` style="background-image:url(https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/hqdefault.jpg)"`;return `<a class="quadro yt-link" href="${u}" data-yt="${esc(v.id)}" data-yt-title="${esc(v.t)}"${bg}><span>${esc(v.t)}</span></a>`}).join('')};
-const DATA_V='20261208l';
+const DATA_V='20261208m';
 fetch(`data/videos.json?v=${DATA_V}`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>renderVideos((j.videos||[]).slice(0,4))).catch(()=>renderVideos(VIDEOS_FALLBACK));
 /* ===== Cifras em PDF + área dos músicos ===== */
 let CIFRAS={publicas:[],restritas:[]};
 const cifraDlg=$('#cifraModal'),cifraPages=$('#cifraPages');
 const cifraByTitle=new Map();
-const openCifra=title=>{const c=cifraByTitle.get(title);if(!c||!c.paginas||!c.paginas.length)return;$('#cifraTitle').textContent='Cifra · '+title;cifraPages.innerHTML=c.paginas.map((pg,i)=>`<img src="${esc(pg)}" alt="Página ${i+1} da cifra de ${esc(title)}"${i?' loading="lazy"':''}>`).join('');cifraPages.scrollTop=0;try{cifraDlg.showModal()}catch(e){cifraDlg.setAttribute('open','')}};
+const isChordLine=l=>!/[a-zà-ú]{2,}/.test(l)&&/[A-G]/.test(l);
+const renderTexto=t=>esc(t).split('\n').map(l=>isChordLine(l)?`<b>${l||' '}</b>`:l).join('\n');
+const openCifra=title=>{const c=cifraByTitle.get(title);if(!c)return;$('#cifraTitle').textContent='Cifra · '+title;if(c.texto){cifraPages.innerHTML=`<pre class="cifra-texto">${renderTexto(c.texto)}</pre>`}else if(c.paginas&&c.paginas.length){cifraPages.innerHTML=c.paginas.map((pg,i)=>`<img src="${esc(pg)}" alt="Página ${i+1} da cifra de ${esc(title)}"${i?' loading="lazy"':''}>`).join('')}else return;cifraPages.scrollTop=0;try{cifraDlg.showModal()}catch(e){cifraDlg.setAttribute('open','')}};
 const closeCifra=()=>{cifraPages.innerHTML='';if(cifraDlg.open)cifraDlg.close()};
 $('#cifraClose').addEventListener('click',closeCifra);
 cifraDlg.addEventListener('click',e=>{if(e.target===cifraDlg)closeCifra()});
@@ -696,6 +710,13 @@ const renderRestritas=()=>{$('#listaRestrita').innerHTML=CIFRAS.restritas.map(c=
 const setLogado=on=>{$('#loginForm').hidden=on;$('#areaLogada').hidden=!on;if(on)renderRestritas()};
 $('#loginForm').addEventListener('submit',e=>{e.preventDefault();const u=$('#loginUser').value.trim(),p=$('#loginPass').value;if(u==='Admin'&&p==='Senha@'+new Date().getFullYear()){sessionStorage.setItem('ovba-musicos','1');$('#loginErro').hidden=true;$('#loginPass').value='';setLogado(true)}else{$('#loginErro').hidden=false}});
 $('#logoutBtn').addEventListener('click',()=>{sessionStorage.removeItem('ovba-musicos');setLogado(false)});
+/* Área dos músicos no menu: abre a visualização própria (login ou lista restrita) */
+const musicosDlg=$('#musicosModal');
+const openMusicos=()=>{closeP();try{musicosDlg.showModal()}catch(e){musicosDlg.setAttribute('open','')}if(!sessionStorage.getItem('ovba-musicos')){const u=$('#loginUser');if(u)setTimeout(()=>u.focus(),50)}};
+const closeMusicos=()=>{if(musicosDlg.open)musicosDlg.close()};
+$('#openMusicos').addEventListener('click',openMusicos);
+$('#musicosClose').addEventListener('click',closeMusicos);
+musicosDlg.addEventListener('click',e=>{if(e.target===musicosDlg)closeMusicos()});
 document.addEventListener('click',e=>{const b=e.target.closest('.cifra-btn');if(b)openCifra(b.dataset.title)});
 fetch(`data/cifras.json?v=${DATA_V}`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{CIFRAS=j;[...j.publicas,...j.restritas].forEach(c=>cifraByTitle.set(c.titulo,c));addCifraButtons();if(sessionStorage.getItem('ovba-musicos'))setLogado(true)}).catch(()=>{});
 /* FOTOS: o Instagram não tem feed público sem token. data/photos.json é atualizado
