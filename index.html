@@ -109,7 +109,7 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}
       <a href="https://www.instagram.com/ovba.atibaia" target="_blank" rel="noopener">Instagram @ovba.atibaia</a><br>
       <a href="https://www.youtube.com/@ovba.atibaia" target="_blank" rel="noopener">YouTube @ovba.atibaia</a><br>
       <a href="https://www.facebook.com/ovba.atibaia" target="_blank" rel="noopener">Facebook @ovba.atibaia</a></p>
-      <p class="versao">Vers&atilde;o 2.7 &middot; publicada em 08/12/2026</p>
+      <p class="versao">Vers&atilde;o 2.8 &middot; publicada em 08/12/2026</p>
     </div>
   </div>
 </div>
@@ -541,7 +541,7 @@ dialog::backdrop{background:rgba(10,5,2,.65)}
 .yt-wrap{position:relative;aspect-ratio:16/9;background:#000;margin-top:6px}
 .yt-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 #photoModal{max-width:min(640px,94vw)}
-.photo-dlg img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:var(--bg2)}
+.photo-dlg img{width:100%;height:auto;max-height:70vh;object-fit:contain;display:block;margin:0 auto;background:var(--bg2)}
 .photo-dlg .photo-ini{width:180px;height:180px;border-radius:50%;margin:0 auto;background:var(--pink);border:3px solid var(--acc);display:grid;place-items:center;font:400 64px "Rye",serif;font-style:normal;color:var(--paper)}
 .photo-dlg .photo-ini[hidden]{display:none}
 .photo-dlg .photo-date{font:700 20px "Caveat",cursive;color:var(--mute);margin:6px 0 0}
@@ -796,7 +796,7 @@ $('#lado').addEventListener('click',e=>{const b=e.target.closest('.play');if(!b)
    que lê o RSS público do YouTube e grava data/videos.json. Sem chave de API. */
 const VIDEOS_FALLBACK=[{id:'2qXk-Lxwx4s',t:'A Barata Diz que Tem | Violerim | Projeto Culturando OVBA',d:'2026-07-01'},{id:'GOCaVJFZgdM',t:'Peixe Vivo | Violerim | Projeto Culturando OVBA',d:'2026-07-01'},{id:'cWKjmMRLLlE',t:'Andorinha Preta | Violerim | Projeto Culturando OVBA',d:'2026-06-30'},{id:'33-WmsDl0rs',t:'Estória da Coca (Abóbora) | Violerim | Projeto Culturando OVBA',d:'2026-06-30'}];
 const renderVideos=VIDEOS=>{window.__latest=VIDEOS;$('#quadros').innerHTML=VIDEOS.map(v=>{const u='https://www.youtube.com/watch?v='+encodeURIComponent(v.id);const bg=` style="background-image:url(https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/hqdefault.jpg)"`;return `<a class="quadro yt-link" href="${u}" data-yt="${esc(v.id)}" data-yt-title="${esc(v.t)}"${bg}><span>${esc(v.t)}</span></a>`}).join('')};
-const DATA_V='20261208q';
+const DATA_V='20261208r';
 fetch(`data/videos.json?v=${DATA_V}`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>renderVideos((j.videos||[]).slice(0,4))).catch(()=>renderVideos(VIDEOS_FALLBACK));
 /* ===== Cifras em PDF + área dos músicos ===== */
 let CIFRAS={publicas:[],restritas:[]};
