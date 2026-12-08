@@ -1,0 +1,28 @@
+{
+  "source": "Instagram @ovba.atibaia — eventos extraídos das legendas dos posts públicos, conferidos em 08/12/2026",
+  "updated": "2026-12-08",
+  "events": [
+    {
+      "title": "Apresentação Violerim — OVBA na escola",
+      "date": "2026-12-18",
+      "time": "09h",
+      "place": "EMEF Rita Lourdes Cardoso de Almeida Alvim",
+      "address": "Estrada Fazenda Sul Brasil, s/nº – Bairro São Roque, Atibaia/SP",
+      "description": "Apresentação especial para os participantes do Projeto Culturando OVBA, levando a viola caipira, as tradições brasileiras e a cultura popular para o ambiente escolar.",
+      "project": "Projeto Culturando OVBA · PNCV nº 048/2024",
+      "img": "assets/instagram/2026-11-23-violerim.jpg",
+      "instagram": "https://www.instagram.com/p/DgGCfIJB5TE/"
+    },
+    {
+      "title": "Domingo Livre — À Nossa Moda",
+      "date": "2026-12-06",
+      "time": "12h",
+      "place": "Complexo Esportivo Flamenguinho",
+      "address": "Atibaia/SP",
+      "description": "Espetáculo “À Nossa Moda” no Domingo Livre, com as crianças do Violerim subindo ao palco com a OVBA.",
+      "project": "Projeto Culturando OVBA",
+      "img": "assets/instagram/2026-11-20-domingo-livre.jpg",
+      "instagram": "https://www.instagram.com/p/Df9-kqQAPOR/"
+    }
+  ]
+}

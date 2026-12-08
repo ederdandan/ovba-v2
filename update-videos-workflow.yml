@@ -1,0 +1,46 @@
+name: Atualizar últimos vídeos do YouTube
+
+# Sem chave de API: lê o RSS público do canal Ponto de Cultura OVBA
+# (@ovba.atibaia) e grava data/videos.json. O site lê esse JSON local,
+# então quem entra no site sempre vê os últimos vídeos publicados.
+on:
+  schedule:
+    - cron: "0 12 * * *" # todo dia às 12h UTC (09h em Brasília)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Buscar RSS do YouTube e gerar data/videos.json
+        run: |
+          python3 - << 'PY'
+          import json, urllib.request, xml.etree.ElementTree as ET
+          from pathlib import Path
+          url = "https://www.youtube.com/feeds/videos.xml?channel_id=UC9Tu4fLFJg42OkiFVKhmjgA"
+          data = urllib.request.urlopen(url, timeout=30).read()
+          ns = {"a": "http://www.w3.org/2005/Atom"}
+          root = ET.fromstring(data)
+          videos = []
+          for e in root.findall("a:entry", ns)[:4]:
+              videos.append({
+                  "id": e.find("a:link", ns).get("href").split("v=")[-1],
+                  "t": e.find("a:title", ns).text,
+                  "d": e.find("a:published", ns).text[:10],
+              })
+          out = {"source": url, "channel": "Ponto de Cultura OVBA (@ovba.atibaia)",
+                 "videos": videos}
+          Path("data/videos.json").write_text(json.dumps(out, ensure_ascii=False, indent=2))
+          print(f"{len(videos)} vídeos: {[v['t'] for v in videos]}")
+          PY
+      - name: Commit se mudou
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/videos.json
+          git diff --cached --quiet || git commit -m "Atualizar últimos vídeos do YouTube"
+          git push

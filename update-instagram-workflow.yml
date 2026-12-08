@@ -1,0 +1,95 @@
+name: Atualizar fotos e eventos do Instagram
+
+# Requer: conta @ovba.atibaia PROFISSIONAL (Business) ligada à Página do
+# Facebook da OVBA, e um token de acesso da Meta Graph API guardado como
+# segredo do repositório com o nome INSTAGRAM_TOKEN.
+# O ideal é um token de usuário de sistema do Meta Business (não expira);
+# um token de usuário comum dura 60 dias e precisa ser renovado.
+# O site lê data/photos.json e data/events.json, então tudo que for
+# publicado no Instagram entra no site na próxima execução.
+on:
+  schedule:
+    - cron: "30 12 * * *" # todo dia às 12h30 UTC (09h30 em Brasília)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Buscar posts do Instagram e gerar photos.json e events.json
+        env:
+          INSTAGRAM_TOKEN: ${{ secrets.INSTAGRAM_TOKEN }}
+        run: |
+          python3 - << 'PY'
+          import json, os, re, urllib.request
+          from datetime import date
+          from pathlib import Path
+
+          TOKEN = os.environ["INSTAGRAM_TOKEN"]
+          url = ("https://graph.instagram.com/me/media"
+                 "?fields=id,caption,media_url,permalink,timestamp,media_type,thumbnail_url"
+                 "&limit=10&access_token=" + TOKEN)
+          data = json.load(urllib.request.urlopen(url, timeout=30))
+          items = [m for m in data.get("data", []) if m.get("media_type") in ("IMAGE", "CAROUSEL_ALBUM")][:4]
+
+          MESES = {"janeiro":1,"fevereiro":2,"março":3,"marco":3,"abril":4,"maio":5,"junho":6,
+                   "julho":7,"agosto":8,"setembro":9,"outubro":10,"novembro":11,"dezembro":12}
+          photos, events = [], []
+          for m in items:
+              d = m["timestamp"][:10]
+              caption = (m.get("caption") or "").strip()
+              first = caption.split("\n")[0].strip()[:60] or "Foto do Instagram"
+              title = f"{first} · {d[8:10]}/{d[5:7]}"
+              # baixa a imagem do post (só se ainda não existir)
+              img_url = m.get("media_url") or m.get("thumbnail_url")
+              fname = f"ig-{m['id']}.jpg"
+              fpath = Path("assets/instagram") / fname
+              if img_url and not fpath.exists():
+                  req = urllib.request.Request(img_url, headers={"User-Agent": "Mozilla/5.0"})
+                  fpath.write_bytes(urllib.request.urlopen(req, timeout=30).read())
+              photos.append({"title": title, "caption": caption[:120],
+                             "description": caption, "url": m["permalink"],
+                             "img": f"assets/instagram/{fname}", "d": d,
+                             "type": m["media_type"].lower()})
+              # evento: procura uma data futura na legenda ("18 de dezembro de 2026" ou "18/12/2026")
+              ev = re.search(r"(\d{1,2}) de (\w+) de (\d{4})", caption, re.I) or \
+                   re.search(r"(\d{1,2})/(\d{1,2})/(\d{4})", caption)
+              if ev:
+                  if len(ev.groups()) == 3 and ev.group(2).isdigit():
+                      dd, mm, yy = int(ev.group(1)), int(ev.group(2)), int(ev.group(3))
+                  else:
+                      dd, mm, yy = int(ev.group(1)), MESES.get(ev.group(2).lower(), 0), int(ev.group(3))
+                  if mm and date(yy, mm, dd) >= date.today():
+                      hora = re.search(r"(\d{1,2})h", caption)
+                      local = re.search(r"📍\s*(.+)", caption)
+                      events.append({"title": first, "date": f"{yy}-{mm:02d}-{dd:02d}",
+                                     "time": f"{hora.group(1)}h" if hora else "",
+                                     "place": local.group(1).strip()[:80] if local else "",
+                                     "address": "", "description": caption[:200],
+                                     "project": "", "img": f"assets/instagram/{fname}",
+                                     "instagram": m["permalink"]})
+          Path("data/photos.json").write_text(json.dumps(
+              {"source": "Instagram @ovba.atibaia — via Meta Graph API",
+               "updated": str(date.today()), "photos": photos}, ensure_ascii=False, indent=2))
+          old = json.load(open("data/events.json")) if Path("data/events.json").exists() else {"events": []}
+          merged = {e["instagram"]: e for e in old.get("events", [])}
+          for e in events:
+              merged[e["instagram"]] = e
+          Path("data/events.json").write_text(json.dumps(
+              {"source": "Instagram @ovba.atibaia — via Meta Graph API",
+               "updated": str(date.today()),
+               "events": sorted(merged.values(), key=lambda e: e["date"], reverse=True)},
+              ensure_ascii=False, indent=2))
+          print(f"{len(photos)} fotos, {len(events)} eventos futuros detectados")
+          PY
+      - name: Commit se mudou
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/photos.json data/events.json assets/instagram/
+          git diff --cached --quiet || git commit -m "Atualizar fotos e eventos do Instagram"
+          git push

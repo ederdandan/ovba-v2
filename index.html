@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-skin="noturno">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="assets/ovba-logo.png">
+<title>OVBA · Orquestra de Viola Brasileira de Atibaia</title>
+<meta name="claude:search" content="Site-programa de concerto de uma orquestra de viola caipira: cordas que tocam ao passar o dedo, varal de cordel com a história, disco de vinil com repertório, cartazes lambe-lambe na agenda, caderno de cifras das oficinas, ingresso para pedir show e carimbos de credenciais. Menu abre como cortina de teatro; três temas visuais.">
+<meta name="description" content="Orquestra de Viola Brasileira de Atibaia (OVBA): viola caipira em formação orquestral desde 2005. Agenda, vídeos, oficinas e contratação de shows.">
+<meta property="og:title" content="Orquestra de Viola Brasileira de Atibaia">
+<meta property="og:description" content="A viola caipira em orquestra, desde 2005, em Atibaia/SP.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rye&family=Caveat:wght@500;700&family=Playfair+Display:ital,wght@0,800;1,700&family=Literata:opsz,wght@7..72,400;7..72,600&family=Archivo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: caloroso, artesanal, de palco; nada de botões-pílula, cards ou formulários.
+   IDEA: o site é o programa impresso de uma noite de concerto, em atos, feito de objetos caipiras.
+   PICTURE: dez cordas de viola atravessando a tela, que vibram e soam ao passar o dedo, sobre a Pedra Grande de Atibaia.
+   COLOUR/TYPE: 3 temas (data-skin); madeira de tipos (Rye), manuscrito (Caveat), serifa de livro (Literata).
+   LAYOUT: sem barra de menu; botão-roseta abre o "programa" como cortina; seções são atos. */
+[data-skin=noturno]{color-scheme:dark;--bg:#140b07;--bg2:#21130b;--ink:#f3e6cf;--mute:#c4ad8d;--paper:#efe2c8;--pink:#2a1a0e;--acc:#a9ca47;--red:#258e54;--green:#8ebf21;--blue:#2c4a7a;--fd:"Playfair Display",Georgia,serif;--fdi:italic;--fb:"Literata",Georgia,serif}
+[data-skin=roca]{color-scheme:light;--bg:#efdcb8;--bg2:#e4cb9f;--ink:#33200f;--mute:#6b4d32;--paper:#fbf4e4;--pink:#33200f;--acc:#258e54;--red:#2f8e54;--green:#8ebf21;--blue:#3d6a8f;--fd:"Rye",Georgia,serif;--fdi:normal;--fb:"Literata",Georgia,serif}
+[data-skin=editorial]{color-scheme:light;--bg:#f8ffe3;--bg2:#eef5d8;--ink:#111;--mute:#444;--paper:#fff;--pink:#111;--acc:#8ebf21;--red:#258e54;--green:#2f8e54;--blue:#1b3f9a;--fd:"Archivo",Arial,sans-serif;--fdi:normal;--fb:"Archivo",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--fb);overflow-x:clip;transition:background-color .5s,color .5s}
+h2{font:var(--fdi) 800 clamp(34px,5vw,60px)/1.02 var(--fd);margin:0 0 .4em;text-wrap:balance}
+[data-skin=editorial] h2{font-weight:900;text-transform:uppercase;letter-spacing:-.02em}
+p{margin:0 0 1em;max-width:62ch}a{color:inherit}
+.act{padding:clamp(64px,9vw,130px) max(5vw,18px);position:relative}
+.in{max-width:1200px;margin:0 auto}
+.hand{font:700 clamp(22px,2.4vw,28px)/1.2 "Caveat",cursive;color:var(--acc)}
+.wood{font-family:"Rye",Georgia,serif;font-weight:400}
+.note{font:500 18px/1.3 "Caveat",cursive;color:var(--mute)}
+:focus-visible{outline:3px dashed var(--acc);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.rose{position:fixed;top:16px;left:16px;z-index:80;width:64px;height:64px;border-radius:50%;border:0;padding:0;cursor:pointer;background:var(--paper);color:var(--pink);box-shadow:0 8px 24px rgba(0,0,0,.35);display:grid;place-items:center;transition:transform .3s}
+.rose:hover{transform:rotate(25deg)}
+.rose svg{width:56px;height:56px}
+.rose span{position:absolute;top:70px;font:900 19px var(--fb);letter-spacing:.12em;color:var(--ink);white-space:nowrap;text-shadow:0 1px 6px var(--bg)}
+.now{position:fixed;top:24px;right:18px;z-index:70;font:700 20px/1 "Caveat",cursive;color:var(--ink);background:color-mix(in srgb,var(--bg) 75%,transparent);padding:8px 14px;border-radius:4px;transition:opacity .3s}
+.now b{color:var(--acc);font-weight:700}
+@media(max-width:600px){.now{display:none}.rose{width:56px;height:56px}.rose svg{width:48px;height:48px}.rose span{top:60px}}
+.prog{position:fixed;inset:0;z-index:90;display:none;background:var(--paper);color:var(--pink);overflow:auto}
+.prog.open{display:block}
+.cur{position:fixed;top:0;bottom:0;width:51%;z-index:2;pointer-events:none;background:repeating-linear-gradient(90deg,#7d1f1a 0 22px,#5a1511 22px 40px);box-shadow:inset 0 -40px 60px rgba(0,0,0,.4)}
+.cur.l{left:0;transform-origin:left}.cur.r{right:0;transform-origin:right}
+.prog.open .cur.l{animation:cl 1s .1s cubic-bezier(.6,0,.2,1) forwards}
+.prog.open .cur.r{animation:cr 1s .1s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes cl{to{transform:translateX(-96%) scaleX(.6)}}@keyframes cr{to{transform:translateX(96%) scaleX(.6)}}
+@media (prefers-reduced-motion:reduce){.cur{display:none}}
+.prog .in{padding:110px max(6vw,22px) 60px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px}
+.prog h3{font:700 30px "Caveat",cursive;margin:0 0 10px;color:var(--red)}
+.prog ol{list-style:none;margin:0;padding:0}
+.prog ol a{display:flex;align-items:baseline;gap:14px;text-decoration:none;padding:8px 0;border-bottom:1px dotted currentColor}
+.prog ol small{font:700 18px "Caveat",cursive;color:var(--red);flex:none;width:7.5em}
+.prog ol strong{font:var(--fdi) 800 clamp(26px,3.6vw,44px)/1.1 var(--fd)}
+.prog ol a:hover strong{color:var(--red)}
+.skinset button{display:block;width:100%;text-align:left;margin:0 0 10px;padding:14px 16px;border:2px dashed var(--pink);background:transparent;color:var(--pink);font:600 16px var(--fb);cursor:pointer;border-radius:4px}
+.skinset button[aria-pressed=true]{border-style:solid;background:var(--pink);color:var(--paper)}
+.skinset i{display:inline-block;width:16px;height:16px;border-radius:50%;vertical-align:-2px;margin-right:8px}
+.fontset{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.fontset button{padding:10px 16px;border:2px solid var(--pink);background:transparent;color:var(--pink);font:700 20px var(--fb);cursor:pointer;border-radius:4px;min-height:44px}
+.fontset button:hover{background:var(--pink);color:var(--paper)}
+.fontset span{font:700 24px "Caveat",cursive;min-width:3.2em;text-align:center}
+.versao{font:700 14px var(--fb);letter-spacing:.1em;color:var(--mute);margin:30px 0 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.25)}
+.x{position:fixed;top:18px;right:18px;z-index:3;width:52px;height:52px;border-radius:50%;border:2px solid var(--pink);background:var(--paper);color:var(--pink);font:700 30px/1 "Caveat",cursive;cursor:pointer}
+@media(max-width:760px){.prog .in{grid-template-columns:1fr}}
+</style>
+<button class="rose" id="roseBtn" aria-expanded="false" aria-controls="prog" aria-label="Abrir o programa (menu)">
+  <svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="2 3"/><circle cx="30" cy="30" r="21" fill="none" stroke="var(--acc)" stroke-width="4"/><circle cx="30" cy="30" r="14" fill="currentColor"/><path d="M22 27h16M22 31h16M22 35h16" stroke="var(--paper)" stroke-width="1.6"/></svg>
+  <span>MENU</span>
+</button>
+<div class="now" id="now" aria-live="polite"><b>Abertura</b></div>
+
+<div class="prog" id="prog" role="dialog" aria-modal="true" aria-label="Programa do site">
+  <div class="cur l"></div><div class="cur r"></div>
+  <button class="x" id="closeProg" aria-label="Fechar programa">×</button>
+  <div class="in">
+    <div>
+      <h3>Programa da noite</h3>
+      <ol id="acts"></ol>
+    </div>
+    <div>
+      <h3>Escolha a luz do palco</h3>
+      <div class="skinset">
+        <button data-set="noturno"><i style="background:linear-gradient(135deg,#21130b 50%,#e0a83e 50%)"></i>Madeira &amp; Teatro Noturno</button>
+        <button data-set="roca"><i style="background:linear-gradient(135deg,#efdcb8 50%,#c0532b 50%)"></i>Terra &amp; Manhã na Roça</button>
+        <button data-set="editorial"><i style="background:linear-gradient(135deg,#0a7a3e 50%,#f2c230 50%)"></i>Brasilidade Editorial</button>
+      </div>
+      <h3 style="margin-top:28px">Tamanho da letra</h3>
+      <div class="fontset">
+        <button id="fontMinus" aria-label="Diminuir a letra">A&minus;</button>
+        <span id="fontVal">100%</span>
+        <button id="fontPlus" aria-label="Aumentar a letra">A+</button>
+        <button id="fontReset">padr&atilde;o</button>
+      </div>
+      <h3 style="margin-top:28px">Fale com a gente</h3>
+      <p><a data-wa="geral" href="#">WhatsApp (11) 98181-4474</a><br>
+      <a href="https://www.instagram.com/ovba.atibaia" target="_blank" rel="noopener">Instagram @ovba.atibaia</a><br>
+      <a href="https://www.youtube.com/@ovba.atibaia" target="_blank" rel="noopener">YouTube @ovba.atibaia</a><br>
+      <a href="https://www.facebook.com/ovba.atibaia" target="_blank" rel="noopener">Facebook @ovba.atibaia</a></p>
+      <p class="versao">Vers&atilde;o 2.0 &middot; publicada em 08/12/2026</p>
+    </div>
+  </div>
+</div>
+
+<style>
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:110px 0 0;overflow:hidden;background:radial-gradient(ellipse 70% 60% at 50% 18%,color-mix(in srgb,var(--acc) 22%,transparent),transparent 70%),var(--bg)}
+.hero .top{padding:0 max(5vw,18px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
+.hero-logo{grid-column:1/-1;width:min(190px,44vw);height:auto}
+.hero h1{margin:0;font:var(--fdi) 800 clamp(46px,9.5vw,150px)/.9 var(--fd);letter-spacing:-.02em}
+[data-skin=editorial] .hero h1{font-weight:900;text-transform:uppercase;letter-spacing:-.04em}
+.hero h1 span{display:block}.hero h1 .s{color:var(--acc)}
+.side{writing-mode:vertical-rl;transform:rotate(180deg);font:700 15px/1 var(--fb);letter-spacing:.12em;color:var(--mute)}
+.strum{position:relative;height:clamp(200px,34vh,320px);margin-top:20px;touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.strum svg{position:absolute;inset:0;width:100%;height:100%}
+.strum path{fill:none;vector-effect:non-scaling-stroke}
+.hint{position:absolute;left:max(5vw,18px);top:-6px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.hint button{background:none;border:0;color:var(--mute);font:700 19px "Caveat",cursive;cursor:pointer;text-decoration:underline dotted;padding:6px 0;min-height:44px}
+.links{position:absolute;right:max(5vw,18px);bottom:10px;display:flex;flex-direction:column;align-items:flex-end;gap:2px;z-index:2}
+.links a{font:700 clamp(22px,2.6vw,30px)/1.3 "Caveat",cursive;text-decoration:none;color:var(--ink);background:linear-gradient(var(--acc),var(--acc)) 0 92%/100% 4px no-repeat;padding:2px 2px}
+.links a:hover{color:var(--acc)}
+.pedra{display:block;width:100%;height:clamp(70px,12vw,150px)}
+@media(max-width:600px){.side{display:none}.hero .top{grid-template-columns:1fr}.links{position:static;align-items:flex-start;padding:0 18px 10px}}
+</style>
+<header class="hero" id="abertura" data-act="Abertura">
+  <div class="top">
+    <img class="hero-logo" src="assets/ovba-logo.png" alt="Logotipo OVBA — Orquestra de Viola Brasileira de Atibaia">
+    <h1><span>Orquestra</span><span>de <span class="s" style="display:inline">Viola</span></span><span>Brasileira</span><span style="font-size:.55em">de Atibaia</span></h1>
+    <div class="side">desde 2005 · Ponto de Cultura · Atibaia SP</div>
+  </div>
+  <div class="strum" id="strum" aria-label="Dez cordas de viola: passe o dedo ou o mouse para tocar">
+    <div class="hint"><span class="hand">← passe o dedo nas cordas</span><button id="snd" aria-pressed="false">som desligado: toque para ligar</button></div>
+    <svg id="strings" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"></svg>
+  </div>
+  <div style="position:relative">
+    <div class="links">
+      <a href="#" id="heroListen" style="font-size:clamp(26px,3vw,34px)">▶ ouvir agora</a>
+      <a href="https://www.youtube.com/@ovba.atibaia" target="_blank" rel="noopener">assista no YouTube ↗</a>
+      <a data-wa="show" href="#">leve a orquestra pra sua cidade ↗</a>
+    </div>
+    <svg class="pedra" viewBox="0 0 1000 150" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 150V96c90-8 170-20 240-16 40-44 90-78 150-82 50-4 80 18 100 44 40 6 70 22 120 30 100 14 200 10 390 2v76z" fill="var(--bg2)"/>
+      <path d="M0 150v-28c160-14 320-6 500-12s340-8 500-2v42z" fill="var(--green)" opacity=".55"/>
+    </svg>
+  </div>
+</header>
+
+<style>
+.hist{background:var(--bg2)}
+.drop::first-letter{float:left;font:400 5.2em/.8 "Rye",serif;color:var(--acc);margin:.08em .1em 0 0}
+.histtxt{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,5vw,70px);align-items:start}
+.histtxt aside{font:700 clamp(26px,3vw,34px)/1.2 "Caveat",cursive;color:var(--acc);transform:rotate(-2deg);border-left:3px solid var(--acc);padding-left:18px}
+/* Selo Ponto de Cultura — logo oficial em caixa branca, sem distorção (manual MinC) */
+.pc{display:flex;gap:24px;align-items:center;background:#fff;color:#1c1c1c;border-radius:8px;padding:22px 26px;margin-top:36px;box-shadow:0 14px 28px rgba(0,0,0,.3)}
+.pc img{flex:none;width:min(280px,45%);height:auto}
+.pc-cv{display:flex;align-items:center;gap:12px;margin-top:14px}
+.pc-cv img{height:36px;width:auto;flex:none}
+.pc-cv span{font-size:14px;color:#444}
+.pc .pc-txt b{font:var(--fdi) 800 24px/1.15 var(--fd);display:block;margin-bottom:6px}
+.pc .pc-txt p{margin:0;font-size:16px;line-height:1.5}
+@media(max-width:700px){.pc{flex-direction:column;text-align:center}.pc img{width:min(260px,80%)}}
+.varal{position:relative;margin-top:50px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 4px 40px;display:flex;gap:26px;scrollbar-width:thin}
+.varal::before{content:"";position:absolute;left:0;right:0;top:22px;height:2px;background:var(--mute);min-width:1700px}
+.folheto{flex:none;width:220px;scroll-snap-align:start;margin-top:14px;background:var(--paper);color:var(--pink);padding:26px 18px 20px;position:relative;box-shadow:0 14px 26px rgba(0,0,0,.28);transform-origin:50% 0;transform:rotate(var(--r));transition:transform .4s}
+.folheto:hover{transform:rotate(calc(var(--r) * -1))}
+.folheto::before{content:"";position:absolute;top:-16px;left:calc(50% - 7px);width:14px;height:30px;border-radius:3px;background:var(--acc);box-shadow:inset 0 -6px 0 rgba(0,0,0,.2)}
+.folheto .cap{border:2px solid var(--pink);padding:10px;text-align:center}
+.folheto .cap svg{width:100%;height:84px}
+.folheto b{display:block;font:400 34px/1 "Rye",serif;margin:12px 0 6px;text-align:center}
+.folheto p{font-size:15px;line-height:1.45;margin:0;text-align:center}
+.vbtns{display:flex;gap:10px;justify-content:flex-end}
+.vbtns button{width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
+@media(max-width:760px){.histtxt{grid-template-columns:1fr}}
+</style>
+<section class="act hist" id="historia" data-act="Primeiro ato · A história">
+  <div class="in">
+    <p class="hand">Primeiro ato</p>
+    <h2>Da roda de viola ao palco do teatro</h2>
+    <div class="histtxt">
+      <div>
+        <p class="drop">A Orquestra de Viola Brasileira de Atibaia nasceu em 2004, do projeto <i>Canto da Terra</i>, da Secretaria de Cultura do Estado de São Paulo, e virou associação em 11 de novembro de 2005. O maestro Rui Tornese e a professora Neide Rodrigues reuniram violeiros de Atibaia e região com uma ideia: tratar a viola caipira com a seriedade de uma orquestra, sem perder a alma da roça.</p>
+        <p>Com o violeiro e pesquisador Ivan Vilela como padrinho, a OVBA se tornou Ponto de Cultura e segue formando novos violeiros na cidade.</p>
+      </div>
+      <aside>“Viola não se aprende sozinho: aprende-se em roda.”</aside>
+    </div>
+    <div class="varal" id="varal" tabindex="0" aria-label="Linha do tempo em folhetos de cordel"></div>
+    <div class="vbtns"><button id="vprev" aria-label="Folheto anterior">←</button><button id="vnext" aria-label="Próximo folheto">→</button></div>
+    <div class="pc">
+      <img src="assets/ponto-cultura/ponto-de-cultura-ovba.png" alt="Logo Ponto de Cultura OVBA Atibaia SP" loading="lazy">
+      <div class="pc-txt"><b>Ponto de Cultura</b><p>A OVBA é reconhecida oficialmente como Ponto de Cultura em Atibaia/SP, pela Política Nacional Cultura Viva do Ministério da Cultura. Boa parte das ações do Ponto de Cultura tem entrada gratuita.</p><div class="pc-cv"><img src="assets/ponto-cultura/cultura-viva-horizontal.png" alt="Logo Cultura Viva"><span>Política Nacional Cultura Viva · Ministério da Cultura</span></div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.som .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(30px,5vw,80px);align-items:center}
+.disco{position:relative;aspect-ratio:1;max-width:460px;width:100%;cursor:pointer;border:0;background:none;padding:0}
+.disco svg{width:100%;height:100%;filter:drop-shadow(0 20px 30px rgba(0,0,0,.4))}
+.disco.on svg{animation:spin 3s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.disco .lbl{position:absolute;bottom:-34px;left:0;right:0;text-align:center}
+.lado{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 34px}
+.lado h3{font:400 22px "Rye",serif;margin:0 0 6px;color:var(--acc)}
+.lado ol{margin:0;padding-left:1.4em}.lado li{padding:5px 0;border-bottom:1px dotted var(--mute)}
+.lado li span{display:block;font-size:14px;color:var(--mute)}
+.lado li .acts{display:flex;gap:16px;flex-wrap:wrap;margin-top:2px}
+.lado li .acts button,.lado li .acts a{font:700 22px "Caveat",cursive;color:var(--acc);background:none;border:0;padding:8px 0;cursor:pointer;text-decoration:underline dotted;min-height:48px}
+.lado li .acts button[aria-pressed=true]{color:var(--red)}
+.filme{margin-top:70px;background:#0d0d0d;padding:26px 0;position:relative}
+.filme::before,.filme::after{content:"";position:absolute;left:0;right:0;height:12px;background:repeating-linear-gradient(90deg,transparent 0 10px,#eee 10px 22px,transparent 22px 34px)}
+.filme::before{top:7px}.filme::after{bottom:7px}
+.quadros{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 14px}
+.quadro{flex:none;width:min(78vw,420px);aspect-ratio:16/10;scroll-snap-align:center;display:flex;align-items:flex-end;text-decoration:none;color:#fff;position:relative;background:radial-gradient(circle at 70% 30%,rgba(255,210,140,.5),transparent 55%),linear-gradient(160deg,#8a4f24,#2b1408);background-size:cover;background-position:center}
+.quadro::after{content:"";position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);border-left:34px solid #fff;border-top:20px solid transparent;border-bottom:20px solid transparent;filter:drop-shadow(0 4px 10px rgba(0,0,0,.5))}
+.quadro span{font:700 24px "Caveat",cursive;padding:10px 16px;background:linear-gradient(transparent,rgba(0,0,0,.75));width:100%}
+.polas{display:flex;flex-wrap:wrap;gap:24px;justify-content:center;margin-top:60px}
+.pola{width:170px;background:#fff;color:#222;padding:10px 10px 6px;box-shadow:0 10px 24px rgba(0,0,0,.3);text-decoration:none;transform:rotate(var(--r));transition:transform .3s}
+.pola:hover{transform:rotate(0) scale(1.05)}
+.pola i{display:block;aspect-ratio:1;background:var(--c)}
+.pola span{display:block;font:700 21px "Caveat",cursive;text-align:center;padding-top:4px}
+@media(max-width:760px){.som .in{grid-template-columns:1fr}.disco{max-width:300px;margin:0 auto}.lado{grid-template-columns:1fr}.pola{width:140px}}
+</style>
+<section class="act som" id="som" data-act="Segundo ato · O som">
+  <div class="in">
+    <div>
+      <button class="disco" id="disco" aria-pressed="false" aria-label="Girar o disco">
+        <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98" fill="#111"/><g id="grooves" fill="none" stroke="#2a2a2a" stroke-width=".6"></g><path d="M100 8a92 92 0 0 1 80 46" stroke="rgba(255,255,255,.18)" stroke-width="10" fill="none"/><circle cx="100" cy="100" r="36" fill="var(--acc)"/><text x="100" y="94" text-anchor="middle" font-family="Rye" font-size="14" fill="#1a0f07">OVBA</text><text x="100" y="110" text-anchor="middle" font-family="Caveat" font-size="12" fill="#1a0f07">À Nossa Moda</text><circle cx="100" cy="100" r="3" fill="#111"/></svg>
+        <span class="lbl note">toque no disco</span>
+      </button>
+    </div>
+    <div>
+      <p class="hand">Segundo ato</p>
+      <h2>O som de dezenas de violas juntas</h2>
+      <p>O espetáculo <b>“À Nossa Moda”</b> percorre a música popular brasileira com a viola caipira como protagonista, em cerca de uma hora de concerto.</p>
+      <div class="lado" id="lado"></div>
+      <p style="margin-top:18px"><a class="cta-hand" href="https://www.youtube.com/watch_videos?video_ids=T60h0uPkyj8,Rv6NHtDzlb8,TvY7ljKq22U,aup_ZeTHtcI,sANzim7D_oI,lpGGNA6_920,ywtftEOzSME,SWtjTkixv5M" id="listenAll" data-yt-playlist="T60h0uPkyj8,Rv6NHtDzlb8,TvY7ljKq22U,aup_ZeTHtcI,sANzim7D_oI,lpGGNA6_920,ywtftEOzSME,SWtjTkixv5M">ouvir todas no YouTube &rarr;</a></p>
+      <p class="note" style="margin-top:8px">A pr&eacute;via de 30s &eacute; uma vers&atilde;o de refer&ecirc;ncia do artista original (Apple Music), n&atilde;o uma grava&ccedil;&atilde;o da OVBA &mdash; a OVBA toca essas m&uacute;sicas ao vivo no &ldquo;&Agrave; Nossa Moda&rdquo;.</p>
+    </div>
+  </div>
+  <div class="filme" aria-label="Vídeos no YouTube"><div class="quadros" id="quadros"></div></div>
+  <p style="text-align:center;margin-top:16px"><a class="cta-hand" href="#" id="listenLatest" style="color:var(--acc);border-color:var(--acc)">▶ só ouvir as últimas do YouTube</a></p>
+  <div class="polas" id="polas"></div>
+</section>
+
+<style>
+.ag{background:var(--bg2)}
+.muro{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:28px 22px;margin-top:40px}
+.lambe{position:relative;padding:22px 20px 34px;color:var(--fg,#fff);background:var(--c);transform:rotate(var(--r));box-shadow:0 12px 24px rgba(0,0,0,.25);clip-path:polygon(0 0,100% 1%,99% 97%,94% 100%,86% 97%,74% 100%,62% 97%,48% 100%,34% 97%,20% 100%,8% 97%,0 100%);text-decoration:none;transition:transform .3s}
+.lambe:hover{transform:rotate(0) translateY(-4px)}
+.lambe small{display:block;font:700 13px/1 var(--fb);letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.lambe .dia{font:400 clamp(80px,9vw,110px)/.85 "Rye",serif;margin:14px 0 2px}
+.lambe .mes{font:400 24px/1 "Rye",serif}
+.lambe h3{font:var(--fdi) 800 26px/1.1 var(--fd);margin:18px 0 6px}
+.lambe p{font-size:15px;margin:0 0 14px;opacity:.9}
+.lambe .go{font:700 22px "Caveat",cursive;border-bottom:2px solid currentColor}
+</style>
+<section class="act ag" id="agenda" data-act="Terceiro ato · A agenda">
+  <div class="in">
+    <p class="hand">Terceiro ato</p>
+    <h2>Colado no muro da cidade</h2>
+    <p>Teatros, praças, festas de padroeiro e festivais de viola. Boa parte das ações do Ponto de Cultura tem entrada gratuita.</p>
+    <div class="muro" id="muro"></div>
+    <p class="note" style="margin-top:26px">Datas a confirmar — acompanhe as novidades no Instagram @ovba.atibaia.</p>
+  </div>
+</section>
+
+<style>
+/* Próximos eventos (do Instagram) */
+.ev{background:var(--bg)}
+.evlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:28px;margin-top:36px}
+.evcard{background:var(--paper);color:var(--pink);box-shadow:0 14px 28px rgba(0,0,0,.3);transform:rotate(var(--r,0deg));overflow:hidden;text-decoration:none;display:block}
+.evcard:hover{transform:rotate(0) translateY(-4px)}
+.evcard img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--bg2)}
+.evcard .ev-body{padding:18px 20px 22px}
+.evcard .count{font:700 22px "Caveat",cursive;color:var(--red)}
+.evcard .ev-date{font:400 30px/1.1 "Rye",serif;margin:8px 0 4px}
+.evcard .ev-time{font:700 20px "Caveat",cursive;color:var(--mute)}
+.evcard h3{font:var(--fdi) 800 24px/1.15 var(--fd);margin:10px 0 6px}
+.evcard p{font-size:15px;margin:0 0 8px}
+.evcard .go{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px}
+.evcard .go a{font:700 22px "Caveat",cursive;color:var(--red);border-bottom:2px solid var(--red);text-decoration:none}
+/* Integrantes */
+.mem-sec{background:var(--bg2)}
+.memgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:22px 12px;margin-top:36px}
+.mem{background:none;border:0;cursor:pointer;padding:0;color:var(--fg)}
+.mem .ph{position:relative;width:96px;height:96px;border-radius:50%;margin:0 auto 8px;overflow:hidden;background:var(--acc);box-shadow:0 8px 18px rgba(0,0,0,.3)}
+.mem .ph .ini{position:absolute;inset:0;display:grid;place-items:center;font:400 34px "Rye",serif;color:var(--paper)}
+.mem .ph img{position:relative;width:100%;height:100%;object-fit:cover;display:block}
+.mem b{display:block;font:700 20px/1.1 "Caveat",cursive}
+.mem span{font-size:14px;color:var(--mute)}
+.cad{background:var(--paper) linear-gradient(90deg,transparent calc(max(5vw,18px) + 46px),rgba(200,40,40,.45) calc(max(5vw,18px) + 46px) calc(max(5vw,18px) + 48px),transparent 0);color:var(--pink)}
+.cad::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 33px,rgba(70,110,170,.25) 33px 34px);pointer-events:none}
+.cad .in{position:relative;padding-left:60px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px}
+.cad h2{color:var(--pink)}
+.cad .hand{color:var(--red)}
+.cad p{line-height:34px}
+.cad ul{list-style:none;padding:0;margin:0;font:700 26px/34px "Caveat",cursive}
+.cad ul li::before{content:"✓ ";color:var(--red)}
+.tab{font:700 15px/1 ui-monospace,Menlo,monospace;color:var(--pink);background:color-mix(in srgb,var(--paper) 85%,var(--acc));padding:18px 16px;transform:rotate(1.5deg);box-shadow:0 8px 20px rgba(0,0,0,.15);white-space:pre;overflow-x:auto;line-height:1.5}
+.cta-hand{display:inline-block;margin-top:14px;font:700 30px "Caveat",cursive;color:var(--red);text-decoration:none;border-bottom:3px solid var(--red)}
+@media(max-width:760px){.cad .in{grid-template-columns:1fr;padding-left:44px}}
+</style>
+<section class="act ev" id="eventos" data-act="Próximos eventos">
+  <div class="in">
+    <p class="hand">Próximos eventos</p>
+    <h2>Onde a viola vai tocar</h2>
+    <p>Datas confirmadas nas publicações do Instagram <a href="https://www.instagram.com/ovba.atibaia" target="_blank" rel="noopener">@ovba.atibaia</a> &mdash; quando um evento novo é publicado lá, ele entra aqui. Eventos passados somem sozinhos.</p>
+    <div class="evlist" id="evlist"></div>
+    <p class="note" style="margin-top:26px"><a href="https://www.instagram.com/ovba.atibaia" target="_blank" rel="noopener">ver todos os eventos no Instagram @ovba.atibaia &rarr;</a></p>
+  </div>
+</section>
+
+<section class="act cad" id="oficinas" data-act="Quarto ato · A escola">
+  <div class="in">
+    <div>
+      <p class="hand">Quarto ato</p>
+      <h2>Caderno de quem está começando</h2>
+      <p>Como Ponto de Cultura, a OVBA forma novos violeiros: crianças, jovens e adultos, com ou sem experiência. Turmas, horários e vagas saem nas redes e no WhatsApp oficial.</p>
+      <ul><li>primeiro: afinar e segurar a viola</li><li>depois: os ponteios e o rasqueado</li><li>um dia: tocar junto com a orquestra</li></ul>
+      <a class="cta-hand" data-wa="aulas" href="#">me chama, quero aprender →</a>
+    </div>
+    <div>
+      <p class="note" style="color:var(--red)">primeira lição, cebolão em mi:</p>
+<div class="tab" aria-label="Tablatura de exemplo">1ª E|--0-----0---2--|
+2ª B|----0-----0----|
+3ª G#|------1-------1-|
+4ª E|---------------|
+5ª B|-2-------------|</div>
+    </div>
+  </div>
+</section>
+
+<style>
+.ct{background:var(--bg)}
+.ingresso{display:grid;grid-template-columns:minmax(0,1fr) 190px;margin-top:36px;filter:drop-shadow(0 18px 30px rgba(0,0,0,.35));max-width:1000px}
+.ing-main,.ing-stub{background:var(--paper);color:var(--pink);padding:clamp(22px,4vw,44px)}
+.ing-main{border-right:3px dashed color-mix(in srgb,var(--pink) 40%,transparent);-webkit-mask:radial-gradient(circle at 100% 0,transparent 16px,#000 17px) top/100% 51% no-repeat,radial-gradient(circle at 100% 100%,transparent 16px,#000 17px) bottom/100% 51% no-repeat;mask:radial-gradient(circle at 100% 0,transparent 16px,#000 17px) top/100% 51% no-repeat,radial-gradient(circle at 100% 100%,transparent 16px,#000 17px) bottom/100% 51% no-repeat}
+.ing-stub{display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;gap:16px;background:var(--acc);color:#1a0f07;-webkit-mask:radial-gradient(circle at 0 0,transparent 16px,#000 17px) top/100% 51% no-repeat,radial-gradient(circle at 0 100%,transparent 16px,#000 17px) bottom/100% 51% no-repeat;mask:radial-gradient(circle at 0 0,transparent 16px,#000 17px) top/100% 51% no-repeat,radial-gradient(circle at 0 100%,transparent 16px,#000 17px) bottom/100% 51% no-repeat}
+.ing-main small{font:700 13px var(--fb);letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.frase{font:var(--fdi) 700 clamp(22px,2.8vw,32px)/1.7 var(--fd);margin:14px 0 0}
+[data-skin=editorial] .frase{font-weight:700}
+.frase input,.frase select{font:700 1em "Caveat",cursive;color:var(--red);background:transparent;border:0;border-bottom:2px dashed var(--pink);padding:0 4px;min-height:44px;max-width:100%}
+.frase input[type=text]{width:9em}.frase input[type=date]{width:7.4em;font-size:.8em}
+.frase select{appearance:none;cursor:pointer}
+.ing-stub button{background:none;border:0;cursor:pointer;color:inherit;font:400 22px/1.1 "Rye",serif;padding:10px;min-height:44px}
+.ing-stub .num{font:400 15px "Rye",serif;writing-mode:vertical-rl}
+.ficha{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:20px;font-size:15px}
+.pasta{display:flex;flex-wrap:wrap;gap:26px;margin-top:70px}
+.folha{position:relative;width:min(100%,230px);background:var(--paper);color:var(--pink);padding:28px 20px 20px;text-align:left;border:0;cursor:pointer;text-decoration:none;box-shadow:0 10px 22px rgba(0,0,0,.25);transform:rotate(var(--r));transition:transform .3s;font:16px/1.45 var(--fb)}
+.folha:hover{transform:rotate(0) translateY(-6px)}
+.folha::before{content:"";position:absolute;top:-12px;left:24px;width:16px;height:40px;border:3px solid #9aa;border-radius:10px;border-bottom-color:transparent}
+.folha b{display:block;font:400 22px "Rye",serif;margin-bottom:6px}
+@media(max-width:700px){.ingresso{grid-template-columns:1fr}.ing-main{border-right:0;border-bottom:3px dashed color-mix(in srgb,var(--pink) 40%,transparent);-webkit-mask:none;mask:none}.ing-stub{-webkit-mask:none;mask:none;flex-direction:row}.ing-stub .num{writing-mode:horizontal-tb}}
+</style>
+<section class="act mem-sec" id="integrantes" data-act="Quem faz a OVBA">
+  <div class="in">
+    <p class="hand">Quem faz a OVBA</p>
+    <h2>Os violeiros e as vozes</h2>
+    <p>Toque numa foto para ver maior. As fotos são as do site original da OVBA.</p>
+    <div class="memgrid" id="memgrid"></div>
+    <p class="note" style="margin-top:26px"><a href="https://www.ovba.com.br/integrantes" target="_blank" rel="noopener">ver os integrantes no site original ↗</a></p>
+  </div>
+</section>
+
+<section class="act ct" id="contratar" data-act="Bastidores · Contratar">
+  <div class="in">
+    <p class="hand">Bastidores</p>
+    <h2>Leve a orquestra para o seu palco</h2>
+    <p>Para prefeituras, SESCs, teatros, festivais, escolas, empresas e festas tradicionais. Preencha o ingresso e a mensagem chega pronta no WhatsApp da produção.</p>
+    <form class="ingresso" id="quote" novalidate>
+      <div class="ing-main">
+        <small>Admite: a orquestra inteira · “À Nossa Moda” · cerca de 60 min</small>
+        <p class="frase">Queremos a OVBA em <input id="q-cidade" type="text" placeholder="sua cidade" aria-label="Cidade" autocomplete="address-level2">, no dia <input id="q-data" type="date" aria-label="Data prevista">, para <select id="q-tipo" aria-label="Tipo de evento"><option>um festival</option><option>uma temporada de teatro</option><option>uma data da prefeitura</option><option>um evento de empresa</option><option>um projeto na escola</option><option>uma festa de padroeiro</option></select>.</p>
+        <div class="ficha note"><span>repertório: MPB e música caipira</span><span>palco, praça ou teatro*</span><span>*rider a confirmar</span></div>
+      </div>
+      <div class="ing-stub">
+        <span class="num">Nº 2005</span>
+        <button type="submit">Destacar e enviar pelo WhatsApp →</button>
+        <span class="note" style="color:#1a0f07">(11) 98181-4474</span>
+      </div>
+    </form>
+
+    <div class="pasta" aria-label="Mídia kit">
+      <button class="folha" id="openRelease" style="--r:-3deg"><b>Release</b>Ler e copiar o texto oficial da orquestra.</button>
+      <a class="folha" data-wa="fotos" href="#" style="--r:2deg"><b>Fotos</b>Pedir o pacote de imagens em alta resolução.</a>
+      <a class="folha" data-wa="rider" href="#" style="--r:-1deg"><b>Rider</b>Pedir mapa de palco e necessidades de som.</a>
+    </div>
+  </div>
+</section>
+
+<style>
+.imp{background:var(--bg2)}
+.imp .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(30px,5vw,70px);align-items:center}
+.carimbos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;justify-items:center}
+.carimbos svg{width:min(100%,200px);transform:rotate(var(--r));mix-blend-mode:var(--blend,normal)}
+[data-skin=roca],[data-skin=editorial]{--blend:multiply}
+.imp .cta-hand{color:var(--acc);border-color:var(--acc);margin-right:22px}
+@media(max-width:760px){.imp .in{grid-template-columns:1fr}}
+</style>
+<section class="act imp" id="imprensa" data-act="Imprensa e patrocínio">
+  <div class="in">
+    <div>
+      <p class="hand">Para imprensa e patrocinadores</p>
+      <h2>Carimbada e reconhecida</h2>
+      <p>Uma entidade cultural com histórico em editais públicos, reconhecimento oficial e impacto direto na formação musical de Atibaia.</p>
+      <a class="cta-hand" data-wa="imprensa" href="#">falar com a assessoria →</a>
+      <a class="cta-hand" data-wa="patrocinio" href="#">quero patrocinar →</a>
+    </div>
+    <div class="carimbos" id="carimbos"></div>
+  </div>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3"/></filter></svg>
+</section>
+
+<style>
+.bis{background:#0f0805;color:#efe2c8;padding:clamp(60px,8vw,110px) max(5vw,18px) 130px;text-align:center}
+.bis .big{font:400 clamp(90px,20vw,260px)/.85 "Rye",serif;color:var(--acc);margin:0}
+.bis p{margin:10px auto}
+.redes{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 30px;margin:30px 0}
+.redes a{font:700 28px "Caveat",cursive;text-decoration:none;border-bottom:2px solid var(--acc)}
+.selo{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:60;width:84px;height:84px;display:grid;place-items:center;text-decoration:none}
+.selo .ring{position:absolute;inset:0;animation:spin 18s linear infinite}
+.selo .core{width:52px;height:52px;border-radius:50%;background:#1f7a4d;display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.selo .core svg{width:28px;height:28px;fill:#fff}
+dialog{max-width:min(680px,92vw);border:0;padding:0;background:var(--paper);color:var(--pink);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+dialog::backdrop{background:rgba(10,5,2,.65)}
+.dlg{padding:30px}.dlg h3{font:400 24px "Rye",serif;margin:0 0 14px}
+#releaseTxt{white-space:pre-wrap;font-size:16px;max-height:52vh;overflow:auto}
+.dlg .row{display:flex;gap:24px;margin-top:16px}
+.dlg button{background:none;border:0;border-bottom:3px solid var(--red);color:var(--red);font:700 26px "Caveat",cursive;cursor:pointer;min-height:44px}
+.yt-wrap{position:relative;aspect-ratio:16/9;background:#000;margin-top:6px}
+.yt-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#photoModal{max-width:min(640px,94vw)}
+.photo-dlg img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:var(--bg2)}
+.photo-dlg .photo-ini{width:180px;height:180px;border-radius:50%;margin:0 auto;background:var(--acc);display:grid;place-items:center;font:400 64px "Rye",serif;color:var(--paper)}
+.photo-dlg .photo-date{font:700 20px "Caveat",cursive;color:var(--mute);margin:6px 0 0}
+.photo-dlg .photo-desc{font-size:16px;line-height:1.55;white-space:pre-line;max-height:38vh;overflow:auto;margin:10px 0 0;padding-right:6px}
+#photoModal .row a{font:700 24px "Caveat",cursive;color:var(--red);text-decoration:none;border-bottom:3px solid var(--red)}
+#ytModal{max-width:min(860px,94vw)}
+#ytModal .row a{font:700 24px "Caveat",cursive;color:var(--red);text-decoration:none;border-bottom:3px solid var(--red)}
+#audioBar{position:fixed;left:0;right:0;bottom:0;z-index:75;background:var(--paper);color:var(--pink);display:flex;flex-direction:column;gap:8px;padding:12px max(14px,4vw) calc(12px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.35)}
+#audioBar[hidden]{display:none}
+.ab-top{display:flex;gap:12px;align-items:center}
+#audioPlayer{flex:none;width:96px;height:54px;background:#000}
+#audioPlayer iframe{width:100%;height:100%;border:0}
+.ab-info{flex:1;min-width:0}
+.ab-info b{display:block;font:700 23px/1.15 "Caveat",cursive}
+.ab-info span{font-size:15px;color:var(--mute)}
+#audioClose{flex:none;width:52px;height:52px;font:700 34px/1 "Caveat",cursive;color:var(--pink);background:none;border:2px solid var(--pink);border-radius:50%;cursor:pointer}
+.ab-controls{display:flex;gap:10px}
+.ab-controls button{flex:1;min-height:56px;padding:8px 6px;font:700 22px "Caveat",cursive;color:var(--paper);background:var(--red);border:0;border-radius:6px;cursor:pointer}
+.ab-controls button:nth-child(2){background:var(--pink)}
+body.listening{padding-bottom:170px}
+body.listening .selo{display:none}
+</style>
+<footer class="bis" id="contato" data-act="Bis!">
+  <p class="hand" style="color:#e9cfa0">Fim do programa. Mas o público pede…</p>
+  <p class="big">Bis!</p>
+  <div class="redes">
+    <a href="https://www.youtube.com/@ovba.atibaia" target="_blank" rel="noopener">YouTube</a>
+    <a href="https://www.instagram.com/ovba.atibaia" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://www.facebook.com/ovba.atibaia" target="_blank" rel="noopener">Facebook</a>
+    <a data-wa="geral" href="#">WhatsApp</a>
+  </div>
+  <p>Orquestra de Viola Brasileira de Atibaia · @ovba.atibaia<br>Rua Prefeito Takao Ono, 185 · Vila Junqueira · Atibaia/SP · 12941-681<br>WhatsApp oficial (shows, imprensa e contato): (11) 98181-4474</p>
+  <img src="assets/ovba-logo.png" alt="Logotipo OVBA" style="width:120px;height:auto;margin:0 auto 14px;display:block">
+  <p style="font-size:14px;opacity:.6">© <span id="yr"></span> OVBA · Ponto de Cultura</p>
+</footer>
+
+<a class="selo" data-wa="geral" href="#" aria-label="Falar com a OVBA no WhatsApp">
+  <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><defs><path id="cir" d="M50 50m-40 0a40 40 0 1 1 80 0a40 40 0 1 1-80 0"/></defs><circle cx="50" cy="50" r="48" fill="var(--paper)"/><text font-family="Caveat" font-weight="700" font-size="14" fill="var(--pink)"><textPath href="#cir">fale com a orquestra · fale com a orquestra ·</textPath></text></svg>
+  <span class="core"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></span>
+</a>
+
+<dialog id="ytModal" aria-labelledby="ytTitle">
+  <div class="dlg">
+    <h3 id="ytTitle">Assistir no YouTube</h3>
+    <div class="yt-wrap"><iframe id="ytFrame" title="Vídeo do YouTube" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+    <div class="row"><button type="button" id="ytListen">só ouvir em segundo plano</button><a id="ytOpen" href="https://www.youtube.com/@ovba.atibaia" target="_blank" rel="noopener">abrir no YouTube ↗</a><button type="button" id="ytClose">fechar</button></div>
+  </div>
+</dialog>
+<dialog id="photoModal" aria-labelledby="photoTitle">
+  <div class="dlg photo-dlg">
+    <img id="photoImg" alt="">
+    <div id="photoIni" class="photo-ini" hidden></div>
+    <h3 id="photoTitle">Foto do Instagram</h3>
+    <p class="photo-date" id="photoDate"></p>
+    <p class="photo-desc" id="photoDesc"></p>
+    <div class="row"><a id="photoLink" href="https://www.instagram.com/ovba.atibaia" target="_blank" rel="noopener">ver a publicação no Instagram ↗</a><button type="button" id="photoClose">fechar</button></div>
+  </div>
+</dialog>
+<div id="audioBar" hidden>
+  <div class="ab-top">
+    <div id="audioPlayer"></div>
+    <div class="ab-info"><b id="audioTitle">OVBA no YouTube</b><span>últimas publicações · só ouvir</span></div>
+    <button type="button" id="audioClose" aria-label="Parar e fechar">×</button>
+  </div>
+  <div class="ab-controls">
+    <button type="button" id="audioToggle" aria-label="Pausar ou continuar">❚❚ Pausar</button>
+    <button type="button" id="audioNext">Próxima →</button>
+    <button type="button" id="audioWatch">Ver vídeo</button>
+  </div>
+</div>
+<dialog id="release" aria-labelledby="relTitle">
+  <div class="dlg">
+    <h3 id="relTitle">Release oficial</h3>
+    <div id="releaseTxt">A Orquestra de Viola Brasileira de Atibaia (OVBA) é uma associação cultural fundada em 11 de novembro de 2005, a partir do projeto Canto da Terra, da Secretaria de Cultura do Estado de São Paulo, iniciado em 2004. Idealizada pelo maestro Rui Tornese e pela professora Neide Rodrigues, e apadrinhada pelo violeiro Ivan Vilela, a orquestra reúne violeiros de Atibaia e região em torno da viola caipira, instrumento-símbolo da identidade cultural brasileira.
+
+Reconhecida como Ponto de Cultura e declarada de Utilidade Pública Estadual e Municipal, a OVBA recebeu o Prêmio Inezita Barroso (2023) e realizou projetos contemplados pelo ProAC, pela Lei Aldir Blanc e pelo edital PNCV nº 048/2024 (Projeto Culturando OVBA).
+
+Seu espetáculo “À Nossa Moda”, com cerca de 60 minutos, percorre a música popular brasileira tendo a viola caipira como protagonista.
+
+Imprensa e shows: WhatsApp (11) 98181-4474 · @ovba.atibaia</div>
+    <div class="row"><button type="button" id="copyRel">copiar release</button><button type="button" id="closeRel">fechar</button></div>
+  </div>
+</dialog>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ===== WhatsApp com mensagem por contexto ===== */
+const WA='5511981814474';
+const MSG={
+  geral:'Olá, OVBA! Vim pelo site e gostaria de mais informações.',
+  show:'Olá, OVBA! Vim pelo site e gostaria de contratar uma apresentação da orquestra. Podemos conversar sobre datas e valores?',
+  aulas:'Olá, OVBA! Gostaria de saber sobre as oficinas de viola caipira: turmas, horários e vagas.',
+  imprensa:'Olá, OVBA! Sou da imprensa e gostaria de falar com a assessoria (entrevista/pauta).',
+  patrocinio:'Olá, OVBA! Represento uma empresa/instituição e tenho interesse em patrocinar ou apoiar a orquestra.',
+  fotos:'Olá, OVBA! Gostaria de receber o pacote de fotos em alta resolução para divulgação.',
+  rider:'Olá, OVBA! Gostaria de receber o rider técnico e o mapa de palco do espetáculo.'
+};
+const wa=t=>'https://wa.me/'+WA+'?text='+encodeURIComponent(t);
+const bindWA=()=>$$('[data-wa]').forEach(a=>{a.href=wa(MSG[a.dataset.wa]||MSG.geral);a.target='_blank';a.rel='noopener'});
+
+/* ===== Temas ===== */
+const root=document.documentElement;
+const setSkin=s=>{root.dataset.skin=s;$$('[data-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===s));try{localStorage.setItem('ovba-skin',s)}catch(e){}};
+let sk='noturno';try{sk=localStorage.getItem('ovba-skin')||sk}catch(e){}
+setSkin(sk);$$('[data-set]').forEach(b=>b.addEventListener('click',()=>setSkin(b.dataset.set)));
+/* ===== Tamanho da letra (85% a 130%, salvo no aparelho) ===== */
+let fscale=1;try{fscale=parseFloat(localStorage.getItem('ovba-font'))||1}catch(e){}
+fscale=Math.min(1.3,Math.max(.85,fscale));
+const applyFont=()=>{document.documentElement.style.zoom=fscale;const v=$('#fontVal');if(v)v.textContent=Math.round(fscale*100)+'%';try{localStorage.setItem('ovba-font',fscale)}catch(e){}};
+applyFont();
+const stepFont=d=>{fscale=Math.round(Math.min(1.3,Math.max(.85,fscale+d))*100)/100;applyFont()};
+const fm=$('#fontMinus'),fp=$('#fontPlus'),fr=$('#fontReset');
+if(fm)fm.addEventListener('click',()=>stepFont(-.05));
+if(fp)fp.addEventListener('click',()=>stepFont(.05));
+if(fr)fr.addEventListener('click',()=>{fscale=1;applyFont()});
+
+/* ===== Programa (menu-cortina) ===== */
+const sections=$$('[data-act]');
+$('#acts').innerHTML=sections.map(s=>{const [a,b]=s.dataset.act.split(' · ');return `<li><a href="#${s.id}"><small>${esc(b?a:'')}</small><strong>${esc(b||a)}</strong></a></li>`}).join('');
+const prog=$('#prog'),rb=$('#roseBtn');
+const openP=()=>{prog.classList.add('open');rb.setAttribute('aria-expanded','true');document.body.style.overflow='hidden';$('#closeProg').focus()};
+const closeP=()=>{prog.classList.remove('open');rb.setAttribute('aria-expanded','false');document.body.style.overflow='';rb.focus()};
+rb.addEventListener('click',openP);$('#closeProg').addEventListener('click',closeP);
+$('#acts').addEventListener('click',e=>{if(e.target.closest('a'))closeP()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&prog.classList.contains('open'))closeP()});
+
+/* ===== Indicador do ato atual ===== */
+const now=$('#now');
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const t=en.target.dataset.act.split(' · ');now.innerHTML=t.length>1?`${esc(t[0])}: <b>${esc(t[1])}</b>`:`<b>${esc(t[0])}</b>`}}),{rootMargin:'-45% 0px -50% 0px'});
+sections.forEach(s=>io.observe(s));
+
+/* ===== Cordas que tocam (Karplus-Strong) ===== */
+const svg=$('#strings'),strum=$('#strum');
+const NOTES=[329.63,329.63,246.94,246.94,415.30,207.65,329.63,164.81,246.94,123.47];
+const ST=NOTES.map((f,i)=>({f,y:48+Math.floor(i/2)*50+(i%2)*9,amp:0,t:0,w:.8+Math.floor(i/2)*.35}));
+svg.innerHTML=ST.map((s,i)=>`<path id="s${i}" stroke="${i%2?'var(--mute)':'var(--acc)'}" stroke-width="${s.w}" d="M0 ${s.y}H1000"/>`).join('');
+const paths=ST.map((s,i)=>$('#s'+i));
+let ctx=null,on=false;const bufs={};
+const ks=f=>{if(bufs[f])return bufs[f];const sr=ctx.sampleRate,N=Math.round(sr/f),L=Math.floor(sr*1.8),b=ctx.createBuffer(1,L,sr),d=b.getChannelData(0);for(let i=0;i<N;i++)d[i]=Math.random()*2-1;for(let i=N;i<L;i++)d[i]=.4985*(d[i-N]+d[i-N+1]);return bufs[f]=b};
+const sound=f=>{if(!on||!ctx)return;const src=ctx.createBufferSource(),g=ctx.createGain();src.buffer=ks(f);g.gain.value=.18;src.connect(g).connect(ctx.destination);src.start()};
+const sndBtn=$('#snd');
+const enable=()=>{try{if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();ctx.resume();on=true;sndBtn.textContent='som ligado: toque para silenciar';sndBtn.setAttribute('aria-pressed','true')}catch(e){sndBtn.textContent='som indisponível neste navegador'}};
+sndBtn.addEventListener('click',e=>{e.stopPropagation();if(on){on=false;sndBtn.textContent='som desligado: toque para ligar';sndBtn.setAttribute('aria-pressed','false')}else enable()});
+let running=false;
+const loop=()=>{running=false;for(let i=0;i<ST.length;i++){const s=ST[i];if(s.amp>.05){s.t+=1;s.amp*=.93;const o=s.amp*Math.sin(s.t*1.9);paths[i].setAttribute('d',`M0 ${s.y}Q500 ${s.y+o*2} 1000 ${s.y}`);running=true}else if(s.amp){s.amp=0;paths[i].setAttribute('d',`M0 ${s.y}H1000`)}}if(running)requestAnimationFrame(loop)};
+const pluck=(i,dir)=>{const s=ST[i];s.amp=14;s.t=dir>0?0:1.6;sound(s.f);if(!running){running=true;requestAnimationFrame(loop)}};
+let py=null,dragging=false;
+const vy=e=>{const r=svg.getBoundingClientRect();return (e.clientY-r.top)/r.height*300};
+/* Dedilhar: no celular o gesto vertical era roubado pela rolagem (touch-action:pan-y),
+   então o navegador cancelava o arrastar e só o toque em cada corda (pointerdown) funcionava.
+   Agora touch-action:none + captura do ponteiro: com o dedo pressionado, cada corda
+   cruzada toca; no computador continua funcionando só de passar o mouse. */
+const strumAt=y=>{if(py===null){py=y;return}const lo=Math.min(py,y),hi=Math.max(py,y);ST.forEach((s,i)=>{if(s.y>=lo&&s.y<=hi)pluck(i,y-py)});py=y};
+strum.addEventListener('pointerdown',e=>{e.preventDefault();if(!on&&!ctx)enable();try{strum.setPointerCapture(e.pointerId)}catch(err){}dragging=true;const y=vy(e);let best=0,d=1e9;ST.forEach((s,i)=>{const dd=Math.abs(s.y-y);if(dd<d){d=dd;best=i}});if(d<30)pluck(best,1);py=y});
+strum.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'&&!dragging)return;if(e.cancelable)e.preventDefault();strumAt(vy(e))});
+const endStrum=()=>{dragging=false;py=null};
+strum.addEventListener('pointerup',endStrum);
+strum.addEventListener('pointercancel',endStrum);
+strum.addEventListener('pointerleave',()=>{if(!dragging)py=null});
+
+/* ===== Varal de cordel ===== */
+const ico={
+ sol:'<circle cx="60" cy="36" r="16" fill="currentColor"/><g stroke="currentColor" stroke-width="3">'+[0,45,90,135,180,225,270,315].map(a=>`<line x1="${60+22*Math.cos(a*Math.PI/180)}" y1="${36+22*Math.sin(a*Math.PI/180)}" x2="${60+30*Math.cos(a*Math.PI/180)}" y2="${36+30*Math.sin(a*Math.PI/180)}"/>`).join('')+'</g><path d="M0 76h120" stroke="currentColor" stroke-width="3"/>',
+ viola:'<path d="M60 6v24" stroke="currentColor" stroke-width="6"/><path d="M60 28c14 0 20 9 18 18-1 6-4 8-2 11 7 5 9 11 7 17-2 9-12 13-23 13s-21-4-23-13c-2-6 0-12 7-17 2-3-1-5-2-11-2-9 4-18 18-18z" fill="currentColor"/><circle cx="60" cy="54" r="6" fill="var(--paper)"/>',
+ casa:'<path d="M24 80V44l36-26 36 26v36z" fill="currentColor"/><rect x="52" y="56" width="16" height="24" fill="var(--paper)"/><path d="M60 18V2l18 6-18 6" fill="currentColor"/>',
+ selo:'<path d="M60 6l10 20 22 3-16 15 4 22-20-10-20 10 4-22-16-15 22-3z" fill="currentColor"/>',
+ trofeu:'<path d="M40 10h40v18c0 14-9 24-20 24S40 42 40 28z" fill="currentColor"/><path d="M40 16H28c0 12 6 18 14 18M80 16h12c0 12-6 18-14 18" fill="none" stroke="currentColor" stroke-width="4"/><rect x="54" y="52" width="12" height="14" fill="currentColor"/><rect x="40" y="66" width="40" height="10" fill="currentColor"/>',
+ gente:[30,60,90].map(x=>`<circle cx="${x}" cy="30" r="11" fill="currentColor"/><path d="M${x-16} 80c0-20 6-32 16-32s16 12 16 32z" fill="currentColor"/>`).join('')
+};
+const HIST=[['2004','Do projeto Canto da Terra nasce a roda de violeiros.','sol'],['2005','Fundação da associação, em 11 de novembro.','viola'],['Ponto','Reconhecida como Ponto de Cultura em Atibaia.','casa'],['2015','Utilidade Pública Estadual (Lei 15.987/2015) e Municipal.','selo'],['2023','Recebe o Prêmio Inezita Barroso.','trofeu'],['2024','Projeto Culturando OVBA (PNCV 048/2024), com ações gratuitas.','gente']];
+const varal=$('#varal');
+varal.innerHTML=HIST.map(([y,t,i],k)=>`<article class="folheto" style="--r:${[-3,2,-1.5,3,-2.5,1.5][k]}deg"><div class="cap"><svg viewBox="0 0 120 84">${ico[i]}</svg></div><b>${esc(y)}</b><p>${esc(t)}</p></article>`).join('');
+$('#vprev').addEventListener('click',()=>varal.scrollBy({left:-250,behavior:'smooth'}));
+$('#vnext').addEventListener('click',()=>varal.scrollBy({left:250,behavior:'smooth'}));
+varal.addEventListener('keydown',e=>{if(e.key==='ArrowRight')varal.scrollBy({left:250});if(e.key==='ArrowLeft')varal.scrollBy({left:-250})});
+
+/* ===== Disco, repertório, filme, polaroides ===== */
+$('#grooves').innerHTML=Array.from({length:22},(_,i)=>`<circle cx="100" cy="100" r="${42+i*2.5}"/>`).join('');
+const disco=$('#disco');disco.addEventListener('click',()=>{const o=disco.classList.toggle('on');disco.setAttribute('aria-pressed',o);if(o){if(!ctx)enable();[0,2,4,6,8].forEach((i,k)=>setTimeout(()=>pluck(i,1),k*90))}});
+const REP=[['Tristeza do Jeca','Angelino de Oliveira'],['Luar do Sertão','Catulo da Paixão Cearense'],['Chalana','Mário Zan e Arlindo Pinto'],['Romaria','Renato Teixeira'],['Cuitelinho','folclore, rec. Paulo Vanzolini'],['Pagode em Brasília','Teddy Vieira e Lourival dos Santos'],['Rio de Lágrimas','Tião Carreiro, Piraci e Lourival dos Santos'],['Tocando em Frente','Almir Sater e Renato Teixeira']];
+/* Prévia de 30s (iTunes/Apple Music) + vídeo no YouTube, na mesma ordem do REP.
+   A prévia é da versão de referência indicada; o link do YouTube abre o vídeo dessa versão. */
+const PREV=[
+ {pv:'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/30/98/2e/30982e33-5bb0-7207-4a19-b918430c703f/mzaf_12808012868461437115.plus.aac.p.m4a',yt:'T60h0uPkyj8',by:'Pardinho & Tião Carreiro'},
+ {pv:'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/9d/d2/93/9dd293ed-466e-51b3-6506-17fb7775dd5b/mzaf_12907843450751254768.plus.aac.p.m4a',yt:'Rv6NHtDzlb8',by:'Inezita Barroso'},
+ {pv:'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/15/33/e3/1533e3cf-3d83-295f-8b10-f925090ce40a/mzaf_3386790029189771159.plus.aac.p.m4a',yt:'TvY7ljKq22U',by:'Mário Zan'},
+ {pv:'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/2b/96/bc/2b96bcad-6dcb-4a7e-5cfd-db4b33dcac5e/mzaf_6423090317814762396.plus.aac.p.m4a',yt:'aup_ZeTHtcI',by:'Renato Teixeira'},
+ {pv:'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview112/v4/d2/41/2a/d2412a52-f88c-d698-6492-45dd455212ca/mzaf_1649519311975837815.plus.aac.p.m4a',yt:'sANzim7D_oI',by:'Pena Branca & Xavantinho'},
+ {pv:'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/31/bc/c7/31bcc7db-613f-5f74-c3d1-8777039c64c3/mzaf_10998847745570208253.plus.aac.p.m4a',yt:'lpGGNA6_920',by:'Pardinho & Tião Carreiro'},
+ {pv:'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d0/9f/cf/d09fcf98-00ff-2798-b136-ffe4d7068d70/mzaf_5483815002250346692.plus.aac.p.m4a',yt:'ywtftEOzSME',by:'Tião Carreiro'},
+ {pv:'https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b7/7e/d3/b77ed3f1-6f45-057b-92b2-a0d5635844f4/mzaf_7246691027165483061.plus.aac.p.m4a',yt:'SWtjTkixv5M',by:'Almir Sater'}];
+const side=(n,arr,off)=>`<div><h3>Lado ${n}</h3><ol>${arr.map(([t,a],k)=>{const i=off+k,p=PREV[i];return `<li>${esc(t)}<span>${esc(a)}</span><span class="acts"><button class="play" data-i="${i}" aria-pressed="false" aria-label="Ouvir prévia de 30 segundos de ${esc(t)}, por ${esc(p.by)}">▶ ouvir 30s</button><a href="https://www.youtube.com/watch?v=${p.yt}" class="yt-link" data-yt="${p.yt}">YouTube ↗</a></span></li>`}).join('')}</ol></div>`;
+$('#lado').innerHTML=side('A',REP.slice(0,4),0)+side('B',REP.slice(4),4);
+const previewAudio=new Audio();previewAudio.preload='none';let playingIdx=-1;
+const resetPlayBtns=()=>$$('.play').forEach(b=>{b.setAttribute('aria-pressed','false');b.textContent='▶ ouvir 30s'});
+const stopPreview=()=>{previewAudio.pause();playingIdx=-1;resetPlayBtns()};
+previewAudio.addEventListener('ended',stopPreview);
+previewAudio.addEventListener('timeupdate',()=>{if(previewAudio.currentTime>=30)stopPreview()});
+$('#lado').addEventListener('click',e=>{const b=e.target.closest('.play');if(!b)return;const i=+b.dataset.i;if(playingIdx===i){stopPreview();return}stopPreview();if(window.__pauseYt)window.__pauseYt();previewAudio.src=PREV[i].pv;previewAudio.play().then(()=>{playingIdx=i;b.setAttribute('aria-pressed','true');b.textContent='❚❚ tocando…'}).catch(()=>{b.textContent='prévia indisponível';setTimeout(resetPlayBtns,2500)})});
+/* VIDEOS: últimos vídeos do canal, atualizados todo dia pela Action .github/workflows/update-videos.yml
+   que lê o RSS público do YouTube e grava data/videos.json. Sem chave de API. */
+const VIDEOS_FALLBACK=[{id:'2qXk-Lxwx4s',t:'A Barata Diz que Tem | Violerim | Projeto Culturando OVBA',d:'2026-07-01'},{id:'GOCaVJFZgdM',t:'Peixe Vivo | Violerim | Projeto Culturando OVBA',d:'2026-07-01'},{id:'cWKjmMRLLlE',t:'Andorinha Preta | Violerim | Projeto Culturando OVBA',d:'2026-06-30'},{id:'33-WmsDl0rs',t:'Estória da Coca (Abóbora) | Violerim | Projeto Culturando OVBA',d:'2026-06-30'}];
+const renderVideos=VIDEOS=>{window.__latest=VIDEOS;$('#quadros').innerHTML=VIDEOS.map(v=>{const u='https://www.youtube.com/watch?v='+encodeURIComponent(v.id);const bg=` style="background-image:url(https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/hqdefault.jpg)"`;return `<a class="quadro yt-link" href="${u}" data-yt="${esc(v.id)}" data-yt-title="${esc(v.t)}"${bg}><span>${esc(v.t)}</span></a>`}).join('')};
+const DATA_V='20261208h';
+fetch(`data/videos.json?v=${DATA_V}`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>renderVideos((j.videos||[]).slice(0,4))).catch(()=>renderVideos(VIDEOS_FALLBACK));
+/* FOTOS: o Instagram não tem feed público sem token. data/photos.json é atualizado
+   manualmente (ou pela Action, quando houver token do Meta — ver README). Sem ele,
+   os cartões abaixo levam ao perfil, onde estão as fotos mais recentes. */
+const IG_FALLBACK=[['ver as fotos mais recentes','var(--acc)',-4],['no palco','var(--red)',3],['oficina','var(--green)',-2],['bastidores','var(--blue)',4]];
+const renderPhotos=PH=>{window.__photos=PH;$('#polas').innerHTML=PH.map((p,i)=>{const bg=p.img?` style="background-image:url(${p.img});background-size:cover;background-position:center"`:'';
+return `<a class="pola" href="#" data-photo="${i}" title="${esc(p.caption||p.t)}" style="--c:${p.c||'var(--acc)'};--r:${p.r||0}deg"><i${bg}></i><span>${esc(p.t)}</span></a>`}).join('')+`<p class="note" style="width:100%;text-align:center"><a href="https://www.instagram.com/ovba.atibaia" target="_blank" rel="noopener">mais no Instagram @ovba.atibaia →</a></p>`};
+const photoDlg=$('#photoModal');
+const showPhotoModal=o=>{$('#photoImg').src=o.img||'';$('#photoImg').style.display=o.img?'block':'none';const pi=$('#photoIni');if(o.img){pi.hidden=true}else{pi.hidden=false;pi.textContent=o.initials||''};$('#photoTitle').textContent=o.title||'Foto';$('#photoDate').textContent=o.sub||'';$('#photoDesc').textContent=o.desc||'';const l=$('#photoLink');l.href=o.link||'https://www.instagram.com/ovba.atibaia';l.textContent=o.linkText||'ver no Instagram ↗';l.style.display=o.link?'':'none';try{photoDlg.showModal()}catch(e){photoDlg.setAttribute('open','')}};
+const openPhoto=i=>{const ph=(window.__photos||[])[i];if(!ph)return;showPhotoModal({img:ph.img,title:ph.t,sub:ph.d?('publicado em '+ph.d):'',desc:ph.description||ph.caption||'',link:ph.url,linkText:'ver a publicação no Instagram ↗'})};
+document.addEventListener('click',e=>{const pola=e.target.closest('.pola');if(pola){e.preventDefault();openPhoto(+pola.dataset.photo)}});
+$('#photoClose').addEventListener('click',()=>photoDlg.close());
+photoDlg.addEventListener('click',e=>{if(e.target===photoDlg)photoDlg.close()});
+fetch(`data/photos.json?v=${DATA_V}`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{const ph=(j.photos||[]).map((x,i)=>({t:x.title||x.caption||'ver no Instagram',caption:x.caption||'',description:x.description||'',url:x.url,img:x.img,d:x.d,c:['var(--acc)','var(--red)','var(--green)','var(--blue)'][i%4],r:[-4,3,-2,4][i%4]}));renderPhotos(ph.length?ph:IG_FALLBACK.map(([t,c,r])=>({t,c,r})))}).catch(()=>renderPhotos(IG_FALLBACK.map(([t,c,r])=>({t,c,r}))));
+
+/* ===== Agenda em lambe-lambe: edite aqui (AAAA-MM-DD) ===== */
+const AGENDA=[]; // Preencha aqui as datas reais (AAAA-MM-DD) quando confirmadas
+const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const COR=[['var(--red)','#fff'],['var(--acc)','#1a0f07'],['var(--green)','#fff'],['var(--blue)','#fff']];
+const hoje=new Date();hoje.setHours(0,0,0,0);
+const ev=AGENDA.map(e=>{const [y,m,d]=e.d.split('-').map(Number);return {...e,dt:new Date(y,m-1,d)}}).filter(e=>e.dt>=hoje).sort((a,b)=>a.dt-b.dt);
+$('#muro').innerHTML=ev.length?ev.map((e,k)=>{const [c,f]=COR[k%4];return `<a class="lambe" style="--c:${c};--fg:${f};--r:${[-2,1.5,-1,2.2][k%4]}deg" href="${wa('Olá, OVBA! Quero informações sobre a apresentação “'+e.t+'” em '+e.dt.toLocaleDateString('pt-BR')+'.')}" target="_blank" rel="noopener"><small>OVBA apresenta · ${esc(e.tag)}</small><div class="dia">${String(e.dt.getDate()).padStart(2,'0')}</div><div class="mes">${MES[e.dt.getMonth()]}</div><h3>${esc(e.t)}</h3><p>${esc(e.l)}</p><span class="go">quero ir →</span></a>`}).join(''):'<p class="hand">Nova temporada em breve: acompanhe no Instagram.</p>';
+
+/* ===== Próximos eventos (do Instagram: data/events.json) ===== */
+const EVENTS_FALLBACK=[{title:'Apresentação Violerim — OVBA na escola',date:'2026-12-18',time:'09h',place:'EMEF Rita Lourdes Cardoso de Almeida Alvim',address:'Estrada Fazenda Sul Brasil, s/nº – Bairro São Roque, Atibaia/SP',description:'Apresentação especial para os participantes do Projeto Culturando OVBA, levando a viola caipira para o ambiente escolar.',project:'Projeto Culturando OVBA · PNCV nº 048/2024',img:'assets/instagram/2026-11-23-violerim.jpg',instagram:'https://www.instagram.com/p/DgGCfIJB5TE/'}];
+const renderEvents=EV=>{const hoje2=new Date();hoje2.setHours(0,0,0,0);const fut=EV.map(e=>{const [y,m,d]=e.date.split('-').map(Number);return {...e,dt:new Date(y,m-1,d)}}).filter(e=>e.dt>=hoje2).sort((a,b)=>a.dt-b.dt);$('#evlist').innerHTML=fut.length?fut.map((e,k)=>{const dias=Math.round((e.dt-hoje2)/86400000);const quando=dias===0?'é hoje!':dias===1?'amanhã!':'faltam '+dias+' dias';return `<article class="evcard" style="--r:${[-1.5,1.5][k%2]}deg"><img src="${esc(e.img||'')}" alt="Cartaz: ${esc(e.title)}" loading="lazy"><div class="ev-body"><span class="count">${esc(quando)}</span><div class="ev-date">${String(e.dt.getDate()).padStart(2,'0')} de ${MES[e.dt.getMonth()]}</div><div class="ev-time">${esc(e.time||'')} · ${esc(e.place||'')}</div><h3>${esc(e.title)}</h3><p>${esc(e.description||'')}</p><p class="note">${esc(e.address||'')}</p>${e.project?`<p class="note">${esc(e.project)}</p>`:''}<div class="go"><a href="${wa('Olá, OVBA! Quero informações sobre “'+e.title+'” em '+e.dt.toLocaleDateString('pt-BR')+'.')}" target="_blank" rel="noopener">quero ir →</a><a href="${esc(e.instagram||'https://www.instagram.com/ovba.atibaia')}" target="_blank" rel="noopener">ver no Instagram ↗</a></div></div></article>`}).join(''):'<p class="hand">Nenhum evento confirmado no momento — acompanhe as novidades no Instagram @ovba.atibaia.</p>'};
+fetch(`data/events.json?v=${DATA_V}`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>renderEvents(j.events||[])).catch(()=>renderEvents(EVENTS_FALLBACK));
+
+/* ===== Integrantes (do site original: data/members.json) ===== */
+const thumb=u=>(u||'').replace('=w1280','=w400');
+const initials=n=>n.split(' ').map(w=>w[0]).filter(Boolean).slice(0,2).join('').toUpperCase();
+const renderMembers=M=>{window.__members=M;$('#memgrid').innerHTML=M.map((m,i)=>`<button type="button" class="mem" data-mem="${i}"><span class="ph"><i class="ini">${esc(initials(m.name))}</i></span><b>${esc(m.name)}</b><span>${esc(m.role||'')}</span></button>`).join('')};
+fetch(`data/members.json?v=${DATA_V}`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>renderMembers(j.members||[])).catch(()=>{$('#memgrid').innerHTML='<p class="note">Não foi possível carregar as fotos agora — <a href="https://www.ovba.com.br/integrantes" target="_blank" rel="noopener">ver os integrantes no site original ↗</a></p>'});
+document.addEventListener('click',e=>{const mb=e.target.closest('.mem');if(mb){const m=(window.__members||[])[+mb.dataset.mem];if(m)showPhotoModal({img:'',initials:initials(m.name),title:m.name,sub:m.role||'',desc:'',link:m.instagram||'',linkText:m.instagram?'ver no Instagram ↗':''})}});
+
+/* ===== Carimbos ===== */
+const CAR=[['PONTO DE CULTURA · ATIBAIA SP ·','PONTO','var(--red)',-8],['UTILIDADE PÚBLICA · LEI 15.987/2015 ·','U.P.','var(--blue)',6],['PRÊMIO INEZITA BARROSO ·','2023','var(--green)',-4],['PROAC · ALDIR BLANC · PNCV ·','EDITAIS','var(--acc)',9]];
+$('#carimbos').innerHTML=CAR.map(([ring,mid,c,r],k)=>`<svg viewBox="0 0 200 200" style="--r:${r}deg" role="img" aria-label="${esc(ring.replace(/ ·$/,''))}"><defs><path id="cp${k}" d="M100 100m-70 0a70 70 0 1 1 140 0a70 70 0 1 1-140 0"/></defs><g filter="url(#rough)" fill="none" stroke="${c}"><circle cx="100" cy="100" r="94" stroke-width="5"/><circle cx="100" cy="100" r="54" stroke-width="2.5"/></g><g filter="url(#rough)" fill="${c}"><text font-family="Archivo" font-weight="900" font-size="15.5" letter-spacing="1"><textPath href="#cp${k}">${esc(ring)}</textPath></text><text x="100" y="${mid.length>5?108:114}" text-anchor="middle" font-family="Rye" font-size="${mid.length>5?24:36}">${esc(mid)}</text></g></svg>`).join('');
+
+/* ===== Ingresso -> WhatsApp ===== */
+$('#quote').addEventListener('submit',e=>{
+  e.preventDefault();
+  const cid=$('#q-cidade').value.trim()||'(cidade a definir)',dv=$('#q-data').value,tipo=$('#q-tipo').value;
+  let dt='(data a definir)';if(dv){const [y,m,d]=dv.split('-');dt=`${d}/${m}/${y}`}
+  const txt=`Olá, OVBA! Queremos a orquestra em ${cid}, no dia ${dt}, para ${tipo}. Podem enviar uma proposta? (vim pelo site)`;
+  const a=document.createElement('a');a.href=wa(txt);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
+});
+
+/* ===== Release ===== */
+const dlg=$('#release');
+$('#openRelease').addEventListener('click',()=>{try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}});
+$('#closeRel').addEventListener('click',()=>dlg.close());
+$('#copyRel').addEventListener('click',async ev=>{const b=ev.currentTarget;try{await navigator.clipboard.writeText($('#releaseTxt').textContent);b.textContent='copiado ✓'}catch(e){b.textContent='selecione e copie o texto'}setTimeout(()=>b.textContent='copiar release',2500)});
+
+/* ===== YouTube em modal + só ouvir as últimas ===== */
+const ytDlg=$('#ytModal'),ytFrame=$('#ytFrame');
+let ytCurrent={ids:[],titles:[],idx:0};
+const ytEmbed=ids=>{const f=ids[0],rest=ids.slice(1);return 'https://www.youtube-nocookie.com/embed/'+f+'?autoplay=1&rel=0'+(rest.length?'&playlist='+rest.join(','):'')};
+const openYtModal=(ids,titles,idx=0)=>{stopPreview();if(ytPlayer)ytPlayer.pauseVideo();ytCurrent={ids,titles,idx};$('#ytTitle').textContent=titles[idx]||'Assistir no YouTube';$('#ytOpen').href=ids.length>1?'https://www.youtube.com/watch_videos?video_ids='+ids.join(','):'https://www.youtube.com/watch?v='+ids[idx];ytFrame.src=ytEmbed(ids.slice(idx).concat(ids.slice(0,idx)));try{ytDlg.showModal()}catch(e){ytDlg.setAttribute('open','')}};
+const closeYtModal=()=>{ytFrame.src='';if(ytDlg.open)ytDlg.close()};
+$('#ytClose').addEventListener('click',closeYtModal);
+ytDlg.addEventListener('click',e=>{if(e.target===ytDlg)closeYtModal()});
+ytDlg.addEventListener('close',()=>{ytFrame.src=''});
+let ytApiPromise=null,ytPlayer=null;
+const loadYtApi=()=>{if(window.YT&&window.YT.Player)return Promise.resolve(true);if(ytApiPromise)return ytApiPromise;ytApiPromise=new Promise(res=>{const to=setTimeout(()=>res(false),6000);window.onYouTubeIframeAPIReady=()=>{clearTimeout(to);res(true)};const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{clearTimeout(to);res(false)};document.head.appendChild(s)});return ytApiPromise};
+window.__pauseYt=()=>{if(ytPlayer)ytPlayer.pauseVideo()};
+const startAudio=async(ids,titles,idx)=>{stopPreview();closeYtModal();document.body.classList.add('listening');$('#audioBar').hidden=false;$('#audioTitle').textContent=titles[idx]||'OVBA no YouTube';$('#audioToggle').textContent='❚❚ Pausar';const ok=await loadYtApi();if(ok&&window.YT&&window.YT.Player){if(ytPlayer){ytPlayer.loadPlaylist(ids,idx)}else{ytPlayer=new YT.Player('audioPlayer',{height:'54',width:'96',videoId:ids[idx],playerVars:{autoplay:1,rel:0,modestbranding:1,playsinline:1},events:{onReady:ev=>ev.target.playVideo(),onStateChange:ev=>{if(ev.data===YT.PlayerState.PLAYING){$('#audioToggle').textContent='❚❚ Pausar';const d=ytPlayer.getVideoData();if(d&&d.title)$('#audioTitle').textContent=d.title}if(ev.data===YT.PlayerState.PAUSED)$('#audioToggle').textContent='▶ Ouvir'}}})}}else{$('#audioPlayer').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+ids[idx]+'?autoplay=1&rel=0" allow="autoplay; encrypted-media" allowfullscreen></iframe>'}};
+$('#ytListen').addEventListener('click',()=>startAudio(ytCurrent.ids,ytCurrent.titles,ytCurrent.idx));
+$('#audioToggle').addEventListener('click',()=>{if(!ytPlayer)return;if(ytPlayer.getPlayerState()===YT.PlayerState.PLAYING)ytPlayer.pauseVideo();else ytPlayer.playVideo()});
+$('#audioNext').addEventListener('click',()=>{if(ytPlayer)ytPlayer.nextVideo()});
+$('#audioWatch').addEventListener('click',()=>{if(!ytPlayer)return;const d=ytPlayer.getVideoData();if(d&&d.video_id)openYtModal([d.video_id],[d.title||'Assistir no YouTube'],0)});
+$('#audioClose').addEventListener('click',()=>{if(ytPlayer)ytPlayer.stopVideo();$('#audioBar').hidden=true;document.body.classList.remove('listening')});
+document.addEventListener('click',e=>{const a=e.target.closest('a.yt-link');if(a){e.preventDefault();openYtModal([a.dataset.yt],[a.dataset.ytTitle||a.textContent.trim()],0);return}const all=e.target.closest('#listenAll');if(all){e.preventDefault();openYtModal(all.dataset.ytPlaylist.split(','),REP.map(r=>r[0]),0);return}const latest=e.target.closest('#listenLatest')||e.target.closest('#heroListen');if(latest){e.preventDefault();const vids=(window.__latest&&window.__latest.length?window.__latest:VIDEOS_FALLBACK);startAudio(vids.map(v=>v.id),vids.map(v=>v.t),0)}});
+
+$('#yr').textContent=new Date().getFullYear();
+bindWA();
+}
+</script>
+</body>
+</html>
