@@ -105,7 +105,7 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}
       <a href="https://www.instagram.com/ovba.atibaia" target="_blank" rel="noopener">Instagram @ovba.atibaia</a><br>
       <a href="https://www.youtube.com/@ovba.atibaia" target="_blank" rel="noopener">YouTube @ovba.atibaia</a><br>
       <a href="https://www.facebook.com/ovba.atibaia" target="_blank" rel="noopener">Facebook @ovba.atibaia</a></p>
-      <p class="versao">Vers&atilde;o 2.1 &middot; publicada em 08/12/2026</p>
+      <p class="versao">Vers&atilde;o 2.2 &middot; publicada em 08/12/2026</p>
     </div>
   </div>
 </div>
@@ -242,6 +242,20 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}
       <div class="lado" id="lado"></div>
       <p style="margin-top:18px"><a class="cta-hand" href="https://www.youtube.com/watch_videos?video_ids=T60h0uPkyj8,Rv6NHtDzlb8,TvY7ljKq22U,aup_ZeTHtcI,sANzim7D_oI,lpGGNA6_920,ywtftEOzSME,SWtjTkixv5M" id="listenAll" data-yt-playlist="T60h0uPkyj8,Rv6NHtDzlb8,TvY7ljKq22U,aup_ZeTHtcI,sANzim7D_oI,lpGGNA6_920,ywtftEOzSME,SWtjTkixv5M">ouvir todas no YouTube &rarr;</a></p>
       <p class="note" style="margin-top:8px">A pr&eacute;via de 30s &eacute; uma vers&atilde;o de refer&ecirc;ncia do artista original (Apple Music), n&atilde;o uma grava&ccedil;&atilde;o da OVBA &mdash; a OVBA toca essas m&uacute;sicas ao vivo no &ldquo;&Agrave; Nossa Moda&rdquo;.</p>
+      <div class="musicos" id="musicos">
+        <h3>Área dos músicos</h3>
+        <p class="note">Cifras do repertório completo, só para os músicos da orquestra.</p>
+        <form id="loginForm">
+          <label>Usuário <input type="text" id="loginUser" autocomplete="username" placeholder="Admin"></label>
+          <label>Senha <input type="password" id="loginPass" autocomplete="current-password" placeholder="Senha do ano"></label>
+          <button type="submit">Entrar</button>
+          <p class="login-erro" id="loginErro" hidden>Usuário ou senha incorretos.</p>
+        </form>
+        <div id="areaLogada" hidden>
+          <p class="note">Você está na área dos músicos. <button type="button" id="logoutBtn" class="sair">Sair</button></p>
+          <ol id="listaRestrita" class="lista-cifras"></ol>
+        </div>
+      </div>
     </div>
   </div>
   <div class="filme" aria-label="Vídeos no YouTube"><div class="quadros" id="quadros"></div></div>
@@ -439,6 +453,7 @@ dialog::backdrop{background:rgba(10,5,2,.65)}
 #photoModal{max-width:min(640px,94vw)}
 .photo-dlg img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:var(--bg2)}
 .photo-dlg .photo-ini{width:180px;height:180px;border-radius:50%;margin:0 auto;background:var(--pink);border:3px solid var(--acc);display:grid;place-items:center;font:400 64px "Rye",serif;font-style:normal;color:var(--paper)}
+.photo-dlg .photo-ini[hidden]{display:none}
 .photo-dlg .photo-date{font:700 20px "Caveat",cursive;color:var(--mute);margin:6px 0 0}
 .photo-dlg .photo-desc{font-size:16px;line-height:1.55;white-space:pre-line;max-height:38vh;overflow:auto;margin:10px 0 0;padding-right:6px}
 #photoModal .row a{font:700 24px "Caveat",cursive;color:var(--red);text-decoration:none;border-bottom:3px solid var(--red)}
@@ -458,6 +473,24 @@ dialog::backdrop{background:rgba(10,5,2,.65)}
 .ab-controls button:nth-child(2){background:var(--pink)}
 body.listening{padding-bottom:170px}
 body.listening .selo{display:none}
+#cifraModal{max-width:min(860px,94vw)}
+.cifra-wrap{position:relative;aspect-ratio:3/4;max-height:68vh;background:#fff;margin-top:6px}
+.cifra-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#cifraModal .row a{font:700 24px "Caveat",cursive;color:var(--red);text-decoration:none;border-bottom:3px solid var(--red)}
+.musicos{margin-top:28px;padding:22px;border:2px dashed var(--acc);border-radius:10px}
+.musicos h3{font:400 26px "Rye",serif;margin:0 0 6px}
+.musicos form{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:12px}
+.musicos label{font:700 18px "Caveat",cursive;display:flex;flex-direction:column;gap:4px}
+.musicos input{font-size:16px;padding:10px;border:2px solid var(--pink);border-radius:6px;background:var(--paper);color:var(--pink);min-height:44px}
+.musicos form button{font:700 24px "Caveat",cursive;color:var(--paper);background:var(--red);border:0;border-radius:6px;padding:8px 18px;min-height:44px;cursor:pointer}
+.musicos .sair{font:700 22px "Caveat",cursive;color:var(--red);background:none;border:0;border-bottom:3px solid var(--red);border-radius:0;padding:0 2px;min-height:0;cursor:pointer}
+.login-erro{color:var(--red);font-weight:700;width:100%;margin:4px 0 0}
+.lista-cifras{margin:14px 0 0;padding-left:22px}
+.lista-cifras li{margin:10px 0}
+.lista-cifras .acts{display:flex;gap:14px;flex-wrap:wrap;margin-top:2px}
+.cifra-btn{font:700 20px "Caveat",cursive;color:var(--red);background:none;border:0;border-bottom:2px solid var(--red);cursor:pointer;padding:0;min-height:30px}
+.cifra-em-breve{font:700 19px "Caveat",cursive;color:var(--mute)}
+.lista-cifras a.dl{font:700 20px "Caveat",cursive;color:var(--red);text-decoration:none;border-bottom:2px solid var(--red)}
 </style>
 <footer class="bis" id="contato" data-act="Bis!">
   <p class="hand" style="color:#e9cfa0">Fim do programa. Mas o público pede…</p>
@@ -493,6 +526,13 @@ body.listening .selo{display:none}
     <p class="photo-date" id="photoDate"></p>
     <p class="photo-desc" id="photoDesc"></p>
     <div class="row"><a id="photoLink" href="https://www.instagram.com/ovba.atibaia" target="_blank" rel="noopener">ver a publicação no Instagram ↗</a><button type="button" id="photoClose">fechar</button></div>
+  </div>
+</dialog>
+<dialog id="cifraModal" aria-labelledby="cifraTitle">
+  <div class="dlg cifra-dlg">
+    <h3 id="cifraTitle">Cifra</h3>
+    <div class="cifra-wrap"><iframe id="cifraFrame" title="Cifra em PDF"></iframe></div>
+    <div class="row"><a id="cifraDownload" href="#" download>Baixar PDF ↓</a><button type="button" id="cifraClose">fechar</button></div>
   </div>
 </dialog>
 <div id="audioBar" hidden>
@@ -643,8 +683,22 @@ $('#lado').addEventListener('click',e=>{const b=e.target.closest('.play');if(!b)
    que lê o RSS público do YouTube e grava data/videos.json. Sem chave de API. */
 const VIDEOS_FALLBACK=[{id:'2qXk-Lxwx4s',t:'A Barata Diz que Tem | Violerim | Projeto Culturando OVBA',d:'2026-07-01'},{id:'GOCaVJFZgdM',t:'Peixe Vivo | Violerim | Projeto Culturando OVBA',d:'2026-07-01'},{id:'cWKjmMRLLlE',t:'Andorinha Preta | Violerim | Projeto Culturando OVBA',d:'2026-06-30'},{id:'33-WmsDl0rs',t:'Estória da Coca (Abóbora) | Violerim | Projeto Culturando OVBA',d:'2026-06-30'}];
 const renderVideos=VIDEOS=>{window.__latest=VIDEOS;$('#quadros').innerHTML=VIDEOS.map(v=>{const u='https://www.youtube.com/watch?v='+encodeURIComponent(v.id);const bg=` style="background-image:url(https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/hqdefault.jpg)"`;return `<a class="quadro yt-link" href="${u}" data-yt="${esc(v.id)}" data-yt-title="${esc(v.t)}"${bg}><span>${esc(v.t)}</span></a>`}).join('')};
-const DATA_V='20261208j';
+const DATA_V='20261208k';
 fetch(`data/videos.json?v=${DATA_V}`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>renderVideos((j.videos||[]).slice(0,4))).catch(()=>renderVideos(VIDEOS_FALLBACK));
+/* ===== Cifras em PDF + área dos músicos ===== */
+let CIFRAS={publicas:[],restritas:[]};
+const cifraDlg=$('#cifraModal'),cifraFrame=$('#cifraFrame');
+const openCifra=(pdf,title)=>{if(!pdf)return;$('#cifraTitle').textContent='Cifra · '+title;const clean=pdf.split('#')[0];cifraFrame.src=pdf;const dl=$('#cifraDownload');dl.href=clean;dl.setAttribute('download',clean.split('/').pop());try{cifraDlg.showModal()}catch(e){cifraDlg.setAttribute('open','')}};
+const closeCifra=()=>{cifraFrame.src='';if(cifraDlg.open)cifraDlg.close()};
+$('#cifraClose').addEventListener('click',closeCifra);
+cifraDlg.addEventListener('click',e=>{if(e.target===cifraDlg)closeCifra()});
+const addCifraButtons=()=>{const map=new Map(CIFRAS.publicas.map(c=>[c.titulo,c.pdf]));$$('#lado li').forEach(li=>{if(li.querySelector('.cifra-btn,.cifra-em-breve'))return;const t=(li.firstChild&&li.firstChild.textContent||'').trim();const acts=li.querySelector('.acts');if(!acts)return;const pdf=map.get(t);if(pdf){const b=document.createElement('button');b.type='button';b.className='cifra-btn';b.textContent='♪ ver cifra';b.dataset.pdf=pdf;b.dataset.title=t;acts.appendChild(b)}else{const s=document.createElement('span');s.className='cifra-em-breve';s.textContent='cifra em breve';acts.appendChild(s)}})};
+const renderRestritas=()=>{$('#listaRestrita').innerHTML=CIFRAS.restritas.map(c=>`<li>${esc(c.titulo)}${c.autor?`<span> — ${esc(c.autor)}</span>`:''}<span class="acts"><button type="button" class="cifra-btn" data-pdf="${esc(c.pdf)}" data-title="${esc(c.titulo)}">♪ ver cifra</button><a class="dl" href="${esc(c.pdf.split('#')[0])}" download>Baixar PDF ↓</a></span></li>`).join('')};
+const setLogado=on=>{$('#loginForm').hidden=on;$('#areaLogada').hidden=!on;if(on)renderRestritas()};
+$('#loginForm').addEventListener('submit',e=>{e.preventDefault();const u=$('#loginUser').value.trim(),p=$('#loginPass').value;if(u==='Admin'&&p==='Senha@'+new Date().getFullYear()){sessionStorage.setItem('ovba-musicos','1');$('#loginErro').hidden=true;$('#loginPass').value='';setLogado(true)}else{$('#loginErro').hidden=false}});
+$('#logoutBtn').addEventListener('click',()=>{sessionStorage.removeItem('ovba-musicos');setLogado(false)});
+document.addEventListener('click',e=>{const b=e.target.closest('.cifra-btn');if(b)openCifra(b.dataset.pdf,b.dataset.title)});
+fetch(`data/cifras.json?v=${DATA_V}`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{CIFRAS=j;addCifraButtons();if(sessionStorage.getItem('ovba-musicos'))setLogado(true)}).catch(()=>{});
 /* FOTOS: o Instagram não tem feed público sem token. data/photos.json é atualizado
    manualmente (ou pela Action, quando houver token do Meta — ver README). Sem ele,
    os cartões abaixo levam ao perfil, onde estão as fotos mais recentes. */
@@ -652,7 +706,7 @@ const IG_FALLBACK=[['ver as fotos mais recentes','var(--acc)',-4],['no palco','v
 const renderPhotos=PH=>{window.__photos=PH;$('#polas').innerHTML=PH.map((p,i)=>{const bg=p.img?` style="background-image:url(${p.img});background-size:cover;background-position:center"`:'';
 return `<a class="pola" href="#" data-photo="${i}" title="${esc(p.caption||p.t)}" style="--c:${p.c||'var(--acc)'};--r:${p.r||0}deg"><i${bg}></i><span>${esc(p.t)}</span></a>`}).join('')+`<p class="note" style="width:100%;text-align:center"><a href="https://www.instagram.com/ovba.atibaia" target="_blank" rel="noopener">mais no Instagram @ovba.atibaia →</a></p>`};
 const photoDlg=$('#photoModal');
-const showPhotoModal=o=>{$('#photoImg').src=o.img||'';$('#photoImg').style.display=o.img?'block':'none';const pi=$('#photoIni');if(o.img){pi.hidden=true}else{pi.hidden=false;pi.textContent=o.initials||''};$('#photoTitle').textContent=o.title||'Foto';$('#photoDate').textContent=o.sub||'';$('#photoDesc').textContent=o.desc||'';const l=$('#photoLink');l.href=o.link||'https://www.instagram.com/ovba.atibaia';l.textContent=o.linkText||'ver no Instagram ↗';l.style.display=o.link?'':'none';try{photoDlg.showModal()}catch(e){photoDlg.setAttribute('open','')}};
+const showPhotoModal=o=>{$('#photoImg').src=o.img||'';$('#photoImg').style.display=o.img?'block':'none';const pi=$('#photoIni');if(o.img){pi.hidden=true;pi.style.display='none'}else{pi.hidden=false;pi.style.display='grid';pi.textContent=o.initials||''};$('#photoTitle').textContent=o.title||'Foto';$('#photoDate').textContent=o.sub||'';$('#photoDesc').textContent=o.desc||'';const l=$('#photoLink');l.href=o.link||'https://www.instagram.com/ovba.atibaia';l.textContent=o.linkText||'ver no Instagram ↗';l.style.display=o.link?'':'none';try{photoDlg.showModal()}catch(e){photoDlg.setAttribute('open','')}};
 const openPhoto=i=>{const ph=(window.__photos||[])[i];if(!ph)return;showPhotoModal({img:ph.img,title:ph.t,sub:ph.d?('publicado em '+ph.d):'',desc:ph.description||ph.caption||'',link:ph.url,linkText:'ver a publicação no Instagram ↗'})};
 document.addEventListener('click',e=>{const pola=e.target.closest('.pola');if(pola){e.preventDefault();openPhoto(+pola.dataset.photo)}});
 $('#photoClose').addEventListener('click',()=>photoDlg.close());

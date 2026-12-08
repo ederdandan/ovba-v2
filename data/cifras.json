@@ -1,0 +1,141 @@
+{
+  "publicas": [
+    {
+      "titulo": "Tristeza do Jeca",
+      "autor": "Angelino de Oliveira",
+      "pdf": "assets/cifras/15-repertorio-d.pdf#page=3"
+    },
+    {
+      "titulo": "Chalana",
+      "autor": "Mário Zan e Arlindo Pinto",
+      "pdf": "assets/cifras/chalana.pdf"
+    },
+    {
+      "titulo": "Romaria",
+      "autor": "Renato Teixeira",
+      "pdf": "assets/cifras/romaria.pdf"
+    },
+    {
+      "titulo": "Cuitelinho",
+      "autor": "folclore, rec. Paulo Vanzolini",
+      "pdf": "assets/cifras/cuitelinho.pdf"
+    },
+    {
+      "titulo": "Pagode em Brasília",
+      "autor": "Teddy Vieira e Lourival dos Santos",
+      "pdf": "assets/cifras/pagode-em-brasilia.pdf"
+    },
+    {
+      "titulo": "Rio de Lágrimas",
+      "autor": "Tião Carreiro, Piraci e Lourival dos Santos",
+      "pdf": "assets/cifras/rio-de-lagrimas.pdf"
+    },
+    {
+      "titulo": "Tocando em Frente",
+      "autor": "Almir Sater e Renato Teixeira",
+      "pdf": "assets/cifras/tocando-em-frente.pdf"
+    }
+  ],
+  "restritas": [
+    {
+      "titulo": "Asa Branca",
+      "autor": "",
+      "pdf": "assets/cifras/asa-branca.pdf"
+    },
+    {
+      "titulo": "Menino da Porteira",
+      "autor": "",
+      "pdf": "assets/cifras/menino-da-porteira.pdf"
+    },
+    {
+      "titulo": "Chico Mineiro",
+      "autor": "",
+      "pdf": "assets/cifras/chico-mineiro.pdf"
+    },
+    {
+      "titulo": "Saudade de Minha Terra",
+      "autor": "",
+      "pdf": "assets/cifras/saudade-de-minha-terra.pdf"
+    },
+    {
+      "titulo": "Disparada",
+      "autor": "",
+      "pdf": "assets/cifras/disparada.pdf"
+    },
+    {
+      "titulo": "Hey Jude",
+      "autor": "",
+      "pdf": "assets/cifras/hey-jude.pdf"
+    },
+    {
+      "titulo": "Twist and Shout",
+      "autor": "",
+      "pdf": "assets/cifras/twist-and-shout.pdf"
+    },
+    {
+      "titulo": "Boate Azul",
+      "autor": "",
+      "pdf": "assets/cifras/boate-azul.pdf"
+    },
+    {
+      "titulo": "Anunciação",
+      "autor": "",
+      "pdf": "assets/cifras/anunciacao.pdf"
+    },
+    {
+      "titulo": "Índia",
+      "autor": "",
+      "pdf": "assets/cifras/india.pdf"
+    },
+    {
+      "titulo": "Eu só quero um xodó",
+      "autor": "",
+      "pdf": "assets/cifras/eu-so-quero-um-xodo.pdf"
+    },
+    {
+      "titulo": "Estrada da Vida",
+      "autor": "",
+      "pdf": "assets/cifras/estrada-da-vida.pdf"
+    },
+    {
+      "titulo": "Trem do Pantanal",
+      "autor": "",
+      "pdf": "assets/cifras/trem-do-pantanal.pdf"
+    },
+    {
+      "titulo": "Saudade de Matão",
+      "autor": "",
+      "pdf": "assets/cifras/saudade-de-matao.pdf"
+    },
+    {
+      "titulo": "Planeta Água",
+      "autor": "",
+      "pdf": "assets/cifras/planeta-agua.pdf"
+    },
+    {
+      "titulo": "Sobradinho",
+      "autor": "",
+      "pdf": "assets/cifras/sobradinho.pdf"
+    },
+    {
+      "titulo": "Majestade o Sabiá",
+      "autor": "",
+      "pdf": "assets/cifras/majestade-o-sabia.pdf"
+    },
+    {
+      "titulo": "Amor Distante",
+      "autor": "",
+      "pdf": "assets/cifras/amor-distante.pdf"
+    },
+    {
+      "titulo": "Encontros & Despedidas",
+      "autor": "",
+      "pdf": "assets/cifras/encontros-e-despedidas.pdf"
+    },
+    {
+      "titulo": "A Barata Diz Que Tem",
+      "autor": "",
+      "pdf": "assets/cifras/a-barata-diz-que-tem.pdf"
+    }
+  ]
+}
