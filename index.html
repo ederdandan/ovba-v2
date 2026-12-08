@@ -292,7 +292,7 @@ p{margin:0 0 1em;max-width:62ch}a{color:inherit}
 .mem{background:none;border:0;cursor:pointer;padding:0;color:var(--fg)}
 .mem .ph{display:block;position:relative;width:96px;height:96px;border-radius:50%;margin:0 auto 10px;overflow:hidden;background:var(--pink);border:2px solid var(--acc);box-shadow:0 8px 18px rgba(0,0,0,.3);box-sizing:border-box}
 .mem .ph .ini{position:absolute;inset:0;display:grid;place-items:center;font:400 34px "Rye",serif;font-style:normal;color:var(--paper)}
-.mem .ph img{position:relative;width:100%;height:100%;object-fit:cover;display:block}
+.mem .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
 .mem b{display:block;font:600 17px/1.25 var(--fb)}
 .mem>span{display:block;font-size:14px;line-height:1.3;color:var(--mute)}
 .cad{background:var(--paper) linear-gradient(90deg,transparent calc(max(5vw,18px) + 46px),rgba(200,40,40,.45) calc(max(5vw,18px) + 46px) calc(max(5vw,18px) + 48px),transparent 0);color:var(--pink)}
@@ -643,7 +643,7 @@ $('#lado').addEventListener('click',e=>{const b=e.target.closest('.play');if(!b)
    que lê o RSS público do YouTube e grava data/videos.json. Sem chave de API. */
 const VIDEOS_FALLBACK=[{id:'2qXk-Lxwx4s',t:'A Barata Diz que Tem | Violerim | Projeto Culturando OVBA',d:'2026-07-01'},{id:'GOCaVJFZgdM',t:'Peixe Vivo | Violerim | Projeto Culturando OVBA',d:'2026-07-01'},{id:'cWKjmMRLLlE',t:'Andorinha Preta | Violerim | Projeto Culturando OVBA',d:'2026-06-30'},{id:'33-WmsDl0rs',t:'Estória da Coca (Abóbora) | Violerim | Projeto Culturando OVBA',d:'2026-06-30'}];
 const renderVideos=VIDEOS=>{window.__latest=VIDEOS;$('#quadros').innerHTML=VIDEOS.map(v=>{const u='https://www.youtube.com/watch?v='+encodeURIComponent(v.id);const bg=` style="background-image:url(https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/hqdefault.jpg)"`;return `<a class="quadro yt-link" href="${u}" data-yt="${esc(v.id)}" data-yt-title="${esc(v.t)}"${bg}><span>${esc(v.t)}</span></a>`}).join('')};
-const DATA_V='20261208i';
+const DATA_V='20261208j';
 fetch(`data/videos.json?v=${DATA_V}`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>renderVideos((j.videos||[]).slice(0,4))).catch(()=>renderVideos(VIDEOS_FALLBACK));
 /* FOTOS: o Instagram não tem feed público sem token. data/photos.json é atualizado
    manualmente (ou pela Action, quando houver token do Meta — ver README). Sem ele,
@@ -675,9 +675,9 @@ fetch(`data/events.json?v=${DATA_V}`).then(r=>{if(!r.ok)throw 0;return r.json()}
 /* ===== Integrantes (do site original: data/members.json) ===== */
 const thumb=u=>(u||'').replace('=w1280','=w400');
 const initials=n=>n.split(' ').map(w=>w[0]).filter(Boolean).slice(0,2).join('').toUpperCase();
-const renderMembers=M=>{window.__members=M;$('#memgrid').innerHTML=M.map((m,i)=>`<button type="button" class="mem" data-mem="${i}"><span class="ph"><i class="ini">${esc(initials(m.name))}</i></span><b>${esc(m.name)}</b><span>${esc(m.role||'')}</span></button>`).join('')};
+const renderMembers=M=>{window.__members=M;$('#memgrid').innerHTML=M.map((m,i)=>`<button type="button" class="mem" data-mem="${i}"><span class="ph"><i class="ini">${esc(initials(m.name))}</i>${m.img?`<img src="${esc(m.img)}" alt="" loading="lazy" onerror="this.remove()">`:''}</span><b>${esc(m.name)}</b><span>${esc(m.role||'')}</span></button>`).join('')};
 fetch(`data/members.json?v=${DATA_V}`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>renderMembers(j.members||[])).catch(()=>{$('#memgrid').innerHTML='<p class="note">Não foi possível carregar as fotos agora — <a href="https://www.ovba.com.br/integrantes" target="_blank" rel="noopener">ver os integrantes no site original ↗</a></p>'});
-document.addEventListener('click',e=>{const mb=e.target.closest('.mem');if(mb){const m=(window.__members||[])[+mb.dataset.mem];if(m)showPhotoModal({img:'',initials:initials(m.name),title:m.name,sub:m.role||'',desc:'',link:m.instagram||'',linkText:m.instagram?'ver no Instagram ↗':''})}});
+document.addEventListener('click',e=>{const mb=e.target.closest('.mem');if(mb){const m=(window.__members||[])[+mb.dataset.mem];if(m)showPhotoModal({img:m.img||'',initials:initials(m.name),title:m.name,sub:m.role||'',desc:'',link:m.instagram||'',linkText:m.instagram?'ver no Instagram ↗':''})}});
 
 /* ===== Carimbos ===== */
 const CAR=[['PONTO DE CULTURA · ATIBAIA SP ·','PONTO','var(--red)',-8],['UTILIDADE PÚBLICA · LEI 15.987/2015 ·','U.P.','var(--blue)',6],['PRÊMIO INEZITA BARROSO ·','2023','var(--green)',-4],['PROAC · ALDIR BLANC · PNCV ·','EDITAIS','var(--acc)',9]];
